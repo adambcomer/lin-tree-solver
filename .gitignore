@@ -3,5 +3,3 @@ dist
 .react-router
 .env
 *.sqlite
-
-CLAUDE.md
