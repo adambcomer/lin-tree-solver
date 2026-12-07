@@ -14,11 +14,10 @@
  * limitations under the License.
  */
 
-import { Input } from '@heroui/input'
+import { cn, Description, Input, Label, TextField } from '@heroui/react'
 import { Ruleset, Sentence, SentenceActions, SentenceActionTypes } from './useWorkspace'
 import { getColor } from './colors'
 import { Dispatch, useState } from 'react'
-import { cn } from '@heroui/theme'
 
 interface SentenceEditorProps {
   sentence: Sentence
@@ -31,23 +30,24 @@ export const SentenceEditor = ({ sentence, ruleset, updateSentence }: SentenceEd
 
   return (
     <div>
-      <Input
-        size='lg'
-        label='Sentence'
-        placeholder='Enter your sentence here...'
-        description='Type a sentence. Each word will appear below for annotation.'
+      <TextField
+        fullWidth
         value={sentenceText}
-        onChange={(e) => {
-          setSentenceText(e.target.value)
+        onChange={(text) => {
+          setSentenceText(text)
           updateSentence({
             type: SentenceActionTypes.UpdateSentenceText,
-            text: e.target.value
+            text
           })
         }}
-      />
+      >
+        <Label>Sentence</Label>
+        <Input placeholder='Enter your sentence here...' />
+        <Description>Type a sentence. Each word will appear below for annotation.</Description>
+      </TextField>
 
       {sentence.words.length > 0 && (
-        <p className='text-sm text-default-600 mt-6 mb-2'>
+        <p className='text-sm text-muted mt-6 mb-2'>
           Click on the parts of speech tags below to annotate each word. You can select multiple
           tags if a word could have different grammatical functions.
         </p>
@@ -55,7 +55,7 @@ export const SentenceEditor = ({ sentence, ruleset, updateSentence }: SentenceEd
 
       <div className='grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 mt-4'>
         {sentence.words.map((w, wordIndex) => (
-          <div key={wordIndex} className='border-medium border-divider rounded-medium p-4'>
+          <div key={wordIndex} className='border-2 border-border rounded-xl p-4'>
             <div className='text-center font-bold'>{w.text}</div>
             <div className='grid grid-cols-2 gap-2 mt-4'>
               {[...ruleset.pos].map((p, i) => (
@@ -76,7 +76,7 @@ export const SentenceEditor = ({ sentence, ruleset, updateSentence }: SentenceEd
                         })
                   }
                   className={cn(
-                    'py-2 text-center font-mono cursor-pointer rounded-lg border-medium border-divider',
+                    'py-2 text-center font-mono cursor-pointer rounded-lg border-2 border-border',
                     {
                       [`bg-${getColor(i)} text-white border-transparent`]: w.pos.has(p)
                     }

@@ -21,9 +21,7 @@ import { RulesetEditor } from './RulesetEditor'
 import { SentenceEditor } from './SentenceEdtitor'
 import { TreeViewer } from './TreeViewer'
 import useDebounce from './useDebounce'
-import { Button } from '@heroui/button'
-import { addToast } from '@heroui/toast'
-import { Chip } from '@heroui/chip'
+import { buttonVariants, Chip, toast } from '@heroui/react'
 
 import treeJPEG from '/images/tree.jpeg'
 
@@ -97,12 +95,12 @@ interface StepHeaderProps {
 
 const StepHeader = ({ step, title, children }: StepHeaderProps) => (
   <div className='flex items-start gap-4 mb-4'>
-    <div className='flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-xl shrink-0'>
+    <div className='flex items-center justify-center w-10 h-10 rounded-full bg-accent text-white font-bold text-xl shrink-0'>
       {step}
     </div>
     <div className='flex flex-col'>
       <h2 className='text-3xl font-semibold'>{title}</h2>
-      <p className='text-default-600 text-sm mt-1'>{children}</p>
+      <p className='text-muted text-sm mt-1'>{children}</p>
     </div>
   </div>
 )
@@ -129,12 +127,7 @@ const Builder = ({ loaderData }: Route.ComponentProps) => {
           }))
         }
       })
-    }).catch(() =>
-      addToast({
-        title: 'Error Saving Workspace',
-        color: 'danger'
-      })
-    )
+    }).catch(() => toast.danger('Error Saving Workspace'))
   })
 
   const senentenceText = data.sentence.words.map((w) => w.text).join(' ')
@@ -147,11 +140,11 @@ const Builder = ({ loaderData }: Route.ComponentProps) => {
     <>
       <div className='text-center py-12'>
         <h1 className='text-5xl font-bold mb-4'>Linguistics Tree Solver</h1>
-        <p className='text-lg text-default-600 max-w-3xl mx-auto mb-4'>
+        <p className='text-lg text-muted max-w-3xl mx-auto mb-4'>
           Build and visualize syntax trees for linguistic analysis. Follow the three steps below to
           create your parse tree.
         </p>
-        <Chip variant='flat' className='font-mono min-w-auto max-w-full overflow-scroll'>
+        <Chip variant='soft' className='font-mono min-w-auto max-w-full overflow-scroll'>
           Workspace: {loaderData.id}
         </Chip>
       </div>
@@ -184,16 +177,16 @@ const Builder = ({ loaderData }: Route.ComponentProps) => {
         <TreeViewer ruleset={data.ruleset} sentence={data.sentence} />
       </div>
 
-      <Button
-        as={Link}
+      <Link
         to='/support'
         target='_blank'
-        color='primary'
-        variant='shadow'
-        className='fixed bottom-5 right-5 font-semibold'
+        className={buttonVariants({
+          variant: 'primary',
+          className: 'shadow-lg fixed bottom-5 right-5 font-semibold'
+        })}
       >
         Need Help?
-      </Button>
+      </Link>
     </>
   )
 }

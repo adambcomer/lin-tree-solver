@@ -216,7 +216,7 @@ const TreeCanvas = (props: TreeCanvasProps, ref: ForwardedRef<HTMLCanvasElement>
 
   return (
     <canvas
-      className='w-full h-full rounded-medium'
+      className='w-full h-full rounded-xl'
       style={{
         fontFamily: "'Noto Sans Mono', monospace",
         background: '#f5f5f5',

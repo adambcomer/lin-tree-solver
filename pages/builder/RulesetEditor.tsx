@@ -14,8 +14,16 @@
  * limitations under the License.
  */
 
-import { Chip } from '@heroui/chip'
-import { Accordion, AccordionItem } from '@heroui/accordion'
+import {
+  Accordion,
+  Button,
+  Chip,
+  CloseButton,
+  FieldError,
+  Input,
+  Label,
+  TextField
+} from '@heroui/react'
 import { getColor } from './colors'
 import {
   parseRuleTags,
@@ -24,14 +32,25 @@ import {
   RulesetActions,
   RulesetActionTypes
 } from './useWorkspace'
-import { Dispatch, useState } from 'react'
-import { Button } from '@heroui/button'
-import { Input } from '@heroui/input'
+import { Dispatch, ReactNode, useState } from 'react'
 
 const AddIcon = () => (
   <svg xmlns='http://www.w3.org/2000/svg' height='18px' viewBox='0 -960 960 960' width='18px'>
     <path d='M444-444H276q-15.3 0-25.65-10.29Q240-464.58 240-479.79t10.35-25.71Q260.7-516 276-516h168v-168q0-15.3 10.29-25.65Q464.58-720 479.79-720t25.71 10.35Q516-699.3 516-684v168h168q15.3 0 25.65 10.29Q720-495.42 720-480.21t-10.35 25.71Q699.3-444 684-444H516v168q0 15.3-10.29 25.65Q495.42-240 480.21-240t-25.71-10.35Q444-260.7 444-276v-168Z' />
   </svg>
+)
+
+interface ChipCloseButtonProps {
+  label: string
+  onPress: () => void
+}
+
+const ChipCloseButton = ({ label, onPress }: ChipCloseButtonProps) => (
+  <CloseButton
+    aria-label={`Delete ${label}`}
+    onPress={onPress}
+    className='size-5 p-0 bg-transparent text-current opacity-70 hover:bg-black/10 hover:opacity-100 [&_svg]:size-3.5 [&_svg]:m-0'
+  />
 )
 
 interface PosRulesetEditorProps {
@@ -47,7 +66,7 @@ const PosRulesetEditor = ({ ruleset, updateRuleset }: PosRulesetEditorProps) => 
   return (
     <>
       {ruleset.pos.size === 0 && (
-        <p className='text-sm text-default-600 mb-4'>
+        <p className='text-sm text-muted mb-4'>
           Start by defining your parts of speech (e.g., N for noun, V for verb, Det for determiner).
           These will be used to annotate your sentence.
         </p>
@@ -56,39 +75,44 @@ const PosRulesetEditor = ({ ruleset, updateRuleset }: PosRulesetEditorProps) => 
         {[...ruleset.pos].map((p, i) => (
           <Chip
             key={p}
-            onClose={() => updateRuleset({ type: RulesetActionTypes.DeletePOS, pos: p })}
+            size='lg'
             className='text-white font-mono'
             style={{ backgroundColor: getColor(i) }}
           >
             {p}
+            <ChipCloseButton
+              label={p}
+              onPress={() => updateRuleset({ type: RulesetActionTypes.DeletePOS, pos: p })}
+            />
           </Chip>
         ))}
         <Button
-          startContent={<AddIcon />}
-          className='cursor-pointer h-[28px] font-mono'
+          variant='tertiary'
+          className='cursor-pointer rounded-full h-[28px] font-mono'
           size='sm'
-          radius='full'
           onPress={() => setEditing(true)}
           isDisabled={editing}
         >
+          <AddIcon />
           New POS
         </Button>
       </div>
 
       {editing && (
         <div className='flex flex-row gap-4 mb-4'>
-          <Input
+          <TextField
             className='flex-grow'
-            label='New POS'
-            size='sm'
             value={value}
-            onChange={(e) => {
-              setValue(e.target.value)
+            onChange={(text) => {
+              setValue(text)
               setError('')
             }}
             isInvalid={!!error}
-            errorMessage={error}
-          />
+          >
+            <Label>New POS</Label>
+            <Input />
+            <FieldError>{error}</FieldError>
+          </TextField>
           <Button
             onPress={() => {
               if (ruleset.pos.has(value)) {
@@ -101,8 +125,8 @@ const PosRulesetEditor = ({ ruleset, updateRuleset }: PosRulesetEditorProps) => 
               setEditing(false)
             }}
             isDisabled={!value}
-            color='primary'
-            className='mt-1'
+            variant='primary'
+            className='mt-6'
           >
             Add POS
           </Button>
@@ -126,7 +150,7 @@ const RootRulesetEditor = ({ ruleset, updateRuleset }: RootRulesetEditorProps) =
   return (
     <>
       {ruleset.roots.size === 0 && (
-        <p className='text-sm text-default-600 mb-4'>
+        <p className='text-sm text-muted mb-4'>
           Root tags determine which rules can serve as the top-level node in your syntax tree.
           Typically this is &quot;S&quot; for sentence, but you can also use NP, VP, etc. for
           phrase-level analyses.
@@ -134,40 +158,41 @@ const RootRulesetEditor = ({ ruleset, updateRuleset }: RootRulesetEditorProps) =
       )}
       <div className='flex mb-4 overflow-scroll'>
         {[...ruleset.roots].map((r) => (
-          <Chip
-            key={r}
-            onClose={() => updateRuleset({ type: RulesetActionTypes.DeleteRoot, root: r })}
-            className='mr-2 font-mono'
-          >
+          <Chip key={r} size='lg' className='mr-2 font-mono'>
             {r}
+            <ChipCloseButton
+              label={r}
+              onPress={() => updateRuleset({ type: RulesetActionTypes.DeleteRoot, root: r })}
+            />
           </Chip>
         ))}
         <Button
-          startContent={<AddIcon />}
-          className='cursor-pointer h-[28px] font-mono'
+          variant='tertiary'
+          className='cursor-pointer rounded-full h-[28px] font-mono'
           size='sm'
-          radius='full'
           onPress={() => setEditing(true)}
           isDisabled={editing}
         >
+          <AddIcon />
           New Root
         </Button>
       </div>
 
       {editing && (
         <div className='flex flex-row gap-4 mb-4'>
-          <Input
+          <TextField
             className='flex-grow'
-            label='New Root'
-            size='sm'
             value={value}
-            onChange={(e) => {
-              setValue(e.target.value)
+            onChange={(text) => {
+              setValue(text)
               setError('')
             }}
             isInvalid={!!error}
-            errorMessage={error}
-          />
+          >
+            <Label>New Root</Label>
+            <Input />
+            <FieldError>{error}</FieldError>
+          </TextField>
           <Button
             onPress={() => {
               if (ruleset.roots.has(value)) {
@@ -184,8 +209,8 @@ const RootRulesetEditor = ({ ruleset, updateRuleset }: RootRulesetEditorProps) =
               setEditing(false)
             }}
             isDisabled={!value}
-            color='primary'
-            className='mt-1'
+            variant='primary'
+            className='mt-6'
           >
             Add Root
           </Button>
@@ -211,11 +236,11 @@ const RuleRulesetEditor = ({ ruleset, updateRuleset }: RuleRulesetEditorProps) =
   return (
     <div className='overflow-x-scroll'>
       {ruleset.rules.length === 0 && (
-        <div className='text-sm text-default-600 mb-4'>
+        <div className='text-sm text-muted mb-4'>
           <p className='mb-2'>
             Define your phrase structure rules using EBNF-like syntax. For example:
           </p>
-          <code className='block bg-default-100 p-3 rounded-medium font-mono text-xs'>
+          <code className='block bg-surface-secondary p-3 rounded-xl font-mono text-xs'>
             S → NP VP
             <br />
             NP → (Det) N
@@ -223,19 +248,20 @@ const RuleRulesetEditor = ({ ruleset, updateRuleset }: RuleRulesetEditorProps) =
             VP → V (NP)
           </code>
           <p className='mt-2 text-xs'>
-            Use <code className='bg-default-100 px-1 rounded'>{'{ }'}</code> for alternatives,{' '}
-            <code className='bg-default-100 px-1 rounded'>( )</code> for optional, and{' '}
-            <code className='bg-default-100 px-1 rounded'>(+)</code> for repeating elements.
+            Use <code className='bg-surface-secondary px-1 rounded'>{'{ }'}</code> for alternatives,{' '}
+            <code className='bg-surface-secondary px-1 rounded'>( )</code> for optional, and{' '}
+            <code className='bg-surface-secondary px-1 rounded'>(+)</code> for repeating elements.
           </p>
         </div>
       )}
       {ruleset.rules.map((rule, i) => (
         <div key={i} className='mb-4 flex items-center'>
-          <Chip
-            className='mr-2 font-mono'
-            onClose={() => updateRuleset({ type: RulesetActionTypes.DeleteRule, index: i })}
-          >
+          <Chip size='lg' className='mr-2 font-mono'>
             {rule.name}
+            <ChipCloseButton
+              label={rule.name}
+              onPress={() => updateRuleset({ type: RulesetActionTypes.DeleteRule, index: i })}
+            />
           </Chip>
           <div className='!text-lg mr-2'>
             <svg
@@ -250,6 +276,7 @@ const RuleRulesetEditor = ({ ruleset, updateRuleset }: RuleRulesetEditorProps) =
           {rule.tags.map((tag, i) => (
             <Chip
               key={i}
+              size='lg'
               className='mr-2 font-mono'
               style={
                 tag.values.length && ruleset.pos.has(tag.values[0])
@@ -266,36 +293,38 @@ const RuleRulesetEditor = ({ ruleset, updateRuleset }: RuleRulesetEditorProps) =
         </div>
       ))}
       <Button
-        startContent={<AddIcon />}
-        className='cursor-pointer h-[28px] font-mono mb-4'
+        variant='tertiary'
+        className='cursor-pointer rounded-full h-[28px] font-mono mb-4'
         size='sm'
-        radius='full'
         onPress={() => setEditing(true)}
         isDisabled={editing}
       >
+        <AddIcon />
         New Rule
       </Button>
 
       {editing && (
         <div className='flex flex-row gap-4 mb-4'>
-          <Input
+          <TextField
             className='flex-grow'
-            label='New Rule Name'
-            size='sm'
             value={name.text}
-            onChange={(e) => setName({ text: e.target.value, error: '' })}
+            onChange={(text) => setName({ text: text, error: '' })}
             isInvalid={!!name.error}
-            errorMessage={name.error}
-          />
-          <Input
+          >
+            <Label>New Rule Name</Label>
+            <Input />
+            <FieldError>{name.error}</FieldError>
+          </TextField>
+          <TextField
             className='flex-grow'
-            label='New Rule'
-            size='sm'
             value={value.text}
-            onChange={(e) => setValue({ text: e.target.value, error: '' })}
+            onChange={(text) => setValue({ text: text, error: '' })}
             isInvalid={!!value.error}
-            errorMessage={value.error}
-          />
+          >
+            <Label>New Rule</Label>
+            <Input />
+            <FieldError>{value.error}</FieldError>
+          </TextField>
           <Button
             onPress={() => {
               if (ruleset.pos.has(name.text)) {
@@ -331,8 +360,8 @@ const RuleRulesetEditor = ({ ruleset, updateRuleset }: RuleRulesetEditorProps) =
               setEditing(false)
             }}
             isDisabled={!name.text || !value.text}
-            color='primary'
-            className='mt-1'
+            variant='primary'
+            className='mt-6'
           >
             Add Rule
           </Button>
@@ -347,32 +376,52 @@ interface RulesetEditorProps {
   updateRuleset: Dispatch<RulesetActions>
 }
 
+interface RulesetSectionProps {
+  title: string
+  subtitle: string
+  children: ReactNode
+}
+
+const RulesetSection = ({ title, subtitle, children }: RulesetSectionProps) => (
+  <Accordion.Item id={title}>
+    <Accordion.Heading>
+      <Accordion.Trigger>
+        <div className='flex flex-col items-start text-left'>
+          <span className='text-lg'>{title}</span>
+          <span className='text-sm font-normal text-muted'>{subtitle}</span>
+        </div>
+        <Accordion.Indicator />
+      </Accordion.Trigger>
+    </Accordion.Heading>
+    <Accordion.Panel>
+      <Accordion.Body>{children}</Accordion.Body>
+    </Accordion.Panel>
+  </Accordion.Item>
+)
+
 export const RulesetEditor = ({ ruleset, updateRuleset }: RulesetEditorProps) => {
   return (
-    <Accordion variant='bordered' selectionMode='multiple' keepContentMounted>
-      <AccordionItem
-        key={1}
+    <Accordion variant='surface' allowsMultipleExpanded>
+      <RulesetSection
         title='Parts of Speech'
         subtitle='Define the grammatical categories used in your analysis (e.g., N, V, Det)'
       >
         <PosRulesetEditor ruleset={ruleset} updateRuleset={updateRuleset} />
-      </AccordionItem>
+      </RulesetSection>
 
-      <AccordionItem
-        key={2}
+      <RulesetSection
         title='Root Tags'
         subtitle='Specify which rules can serve as the starting point for your trees'
       >
         <RootRulesetEditor ruleset={ruleset} updateRuleset={updateRuleset} />
-      </AccordionItem>
+      </RulesetSection>
 
-      <AccordionItem
-        key={3}
+      <RulesetSection
         title='Syntax Rules'
         subtitle='Create phrase structure rules that define how constituents combine'
       >
         <RuleRulesetEditor ruleset={ruleset} updateRuleset={updateRuleset} />
-      </AccordionItem>
+      </RulesetSection>
     </Accordion>
   )
 }

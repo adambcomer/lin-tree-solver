@@ -15,8 +15,7 @@
  */
 
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
-import { HeroUIProvider } from '@heroui/system'
-import { ToastProvider } from '@heroui/toast'
+import { Toast } from '@heroui/react'
 
 import type { Route } from './+types/root'
 import { ErrorPage } from './ErrorPage'
@@ -67,10 +66,8 @@ export const Layout = ({ children }: { children: React.ReactNode }) => (
       )}
     </head>
     <body>
-      <HeroUIProvider>
-        <ToastProvider />
-        <div className='max-w-screen-2xl mx-auto p-4 2xl:p-8'>{children}</div>
-      </HeroUIProvider>
+      <Toast.Provider />
+      <div className='max-w-screen-2xl mx-auto p-4 2xl:p-8'>{children}</div>
       <ScrollRestoration />
       <Scripts />
     </body>

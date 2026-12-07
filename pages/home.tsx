@@ -15,11 +15,8 @@
  */
 
 import { useState } from 'react'
-import { Button } from '@heroui/button'
-import { Card, CardHeader, CardBody, CardFooter } from '@heroui/card'
-import { Chip } from '@heroui/chip'
+import { Button, buttonVariants, Card, Chip, Spinner, toast } from '@heroui/react'
 import { useNavigate } from 'react-router'
-import { addToast } from '@heroui/toast'
 
 import type { Route } from './+types/home'
 import { RuleSetType } from '../repo/ruleset-type'
@@ -69,10 +66,7 @@ const Page = () => {
       .then((data: CreatWorkspaceResponse) => navigate(`/${data.id}/builder`))
       .catch(() => {
         setLoading(false)
-        addToast({
-          title: 'Error Creating a New Workspace',
-          color: 'danger'
-        })
+        toast.danger('Error Creating a New Workspace')
       })
   }
 
@@ -80,10 +74,10 @@ const Page = () => {
     <>
       <div className='text-center py-12'>
         <h1 className='text-5xl font-bold mb-4'>Linguistics Tree Solver</h1>
-        <p className='text-xl text-default-600 mb-2'>
+        <p className='text-xl text-muted mb-2'>
           Automatically generate syntax trees from your sentences
         </p>
-        <p className='text-lg text-default-500 max-w-3xl mx-auto'>
+        <p className='text-lg text-muted max-w-3xl mx-auto'>
           A powerful tool that builds all possible syntax trees based on your grammar rules and
           sentence annotations. Perfect for linguistics students, researchers, and educators.
         </p>
@@ -91,91 +85,106 @@ const Page = () => {
 
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>Get Started</h2>
-        <p className='text-center text-default-600 mb-8 max-w-2xl mx-auto'>
+        <p className='text-center text-muted mb-8 max-w-2xl mx-auto'>
           Choose a syntax framework to begin. Each comes with pre-configured rules and an example
           sentence to help you understand how it works.
         </p>
 
         <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
           <Card>
-            <CardHeader className='flex-col items-start'>
-              <Chip color='primary' variant='flat' className='mb-2'>
+            <Card.Header className='flex-col items-start'>
+              <Chip color='accent' variant='soft' className='mb-2'>
                 Recommended
               </Chip>
               <h3 className='text-xl font-semibold'>Basic Syntax</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Simple phrase structure grammar based on Andrew Carnie&apos;s textbook. Great for
                 beginners learning basic syntactic structures like NP, VP, PP, and CP.
               </p>
-            </CardBody>
-            <CardFooter>
+            </Card.Content>
+            <Card.Footer>
               <Button
-                color='primary'
+                variant='primary'
                 size='lg'
                 fullWidth
                 onPress={() => newSyntaxTree(RuleSetType.Basic, setBasicTreeLoading)}
-                isLoading={basicTreeLoading}
-                disabled={basicTreeLoading || xbarTreeLoading || dphypothesisTreeLoading}
+                isPending={basicTreeLoading}
+                isDisabled={basicTreeLoading || xbarTreeLoading || dphypothesisTreeLoading}
               >
-                Start with Basic
+                {({ isPending }) => (
+                  <>
+                    {isPending && <Spinner color='current' size='sm' />}
+                    Start with Basic
+                  </>
+                )}
               </Button>
-            </CardFooter>
+            </Card.Footer>
           </Card>
 
           <Card>
-            <CardHeader className='flex-col items-start'>
-              <Chip color='default' variant='flat' className='mb-2'>
+            <Card.Header className='flex-col items-start'>
+              <Chip color='default' variant='soft' className='mb-2'>
                 Intermediate
               </Chip>
               <h3 className='text-xl font-semibold'>X-Bar Theory</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 X-Bar theory with specifiers, heads, and complements. Provides a more detailed
                 hierarchical structure for phrasal categories and their internal organization.
               </p>
-            </CardBody>
-            <CardFooter>
+            </Card.Content>
+            <Card.Footer>
               <Button
-                color='default'
+                variant='tertiary'
                 size='lg'
                 fullWidth
                 onPress={() => newSyntaxTree(RuleSetType.XBar, setXBarTreeLoading)}
-                isLoading={xbarTreeLoading}
-                disabled={basicTreeLoading || xbarTreeLoading || dphypothesisTreeLoading}
+                isPending={xbarTreeLoading}
+                isDisabled={basicTreeLoading || xbarTreeLoading || dphypothesisTreeLoading}
               >
-                Start with X-Bar
+                {({ isPending }) => (
+                  <>
+                    {isPending && <Spinner color='current' size='sm' />}
+                    Start with X-Bar
+                  </>
+                )}
               </Button>
-            </CardFooter>
+            </Card.Footer>
           </Card>
 
           <Card>
-            <CardHeader className='flex-col items-start'>
-              <Chip color='default' variant='flat' className='mb-2'>
+            <Card.Header className='flex-col items-start'>
+              <Chip color='default' variant='soft' className='mb-2'>
                 Advanced
               </Chip>
               <h3 className='text-xl font-semibold'>DP Hypothesis</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Implements the DP Hypothesis where determiners head their own phrases. Used in
                 modern generative syntax for analyzing noun phrases with functional projections.
               </p>
-            </CardBody>
-            <CardFooter>
+            </Card.Content>
+            <Card.Footer>
               <Button
-                color='default'
+                variant='tertiary'
                 size='lg'
                 fullWidth
                 onPress={() => newSyntaxTree(RuleSetType.DPHypothesis, setDPHypothesisTreeLoading)}
-                isLoading={dphypothesisTreeLoading}
-                disabled={basicTreeLoading || xbarTreeLoading || dphypothesisTreeLoading}
+                isPending={dphypothesisTreeLoading}
+                isDisabled={basicTreeLoading || xbarTreeLoading || dphypothesisTreeLoading}
               >
-                Start with DP Hypothesis
+                {({ isPending }) => (
+                  <>
+                    {isPending && <Spinner color='current' size='sm' />}
+                    Start with DP Hypothesis
+                  </>
+                )}
               </Button>
-            </CardFooter>
+            </Card.Footer>
           </Card>
         </div>
       </div>
@@ -184,7 +193,7 @@ const Page = () => {
         <h2 className='text-3xl font-semibold mb-6 text-center'>Example Output</h2>
 
         <Card>
-          <CardBody className='p-0'>
+          <Card.Content className='p-0'>
             <picture>
               <source srcSet={treeJXL} type='image/jxl' />
               <source srcSet={treeAVIF} type='image/avif' />
@@ -196,45 +205,45 @@ const Page = () => {
                 width={4000}
               />
             </picture>
-          </CardBody>
+          </Card.Content>
         </Card>
       </div>
 
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>How It Works</h2>
-        <p className='text-center text-default-600 mb-8 max-w-2xl mx-auto'>
+        <p className='text-center text-muted mb-8 max-w-2xl mx-auto'>
           Three simple steps to generate your syntax trees
         </p>
 
         <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
           <div className='text-center'>
-            <div className='w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4'>
-              <span className='text-3xl font-bold text-primary'>1</span>
+            <div className='w-16 h-16 bg-accent-soft rounded-full flex items-center justify-center mx-auto mb-4'>
+              <span className='text-3xl font-bold text-accent'>1</span>
             </div>
             <h3 className='text-xl font-semibold mb-3'>Define Grammar Rules</h3>
-            <p className='text-default-600'>
+            <p className='text-muted'>
               Start with preset rules or customize your own. Define parts-of-speech, syntax rules,
               and root elements using our EBNF-like grammar notation.
             </p>
           </div>
 
           <div className='text-center'>
-            <div className='w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4'>
-              <span className='text-3xl font-bold text-primary'>2</span>
+            <div className='w-16 h-16 bg-accent-soft rounded-full flex items-center justify-center mx-auto mb-4'>
+              <span className='text-3xl font-bold text-accent'>2</span>
             </div>
             <h3 className='text-xl font-semibold mb-3'>Annotate Your Sentence</h3>
-            <p className='text-default-600'>
+            <p className='text-muted'>
               Enter your sentence and assign parts-of-speech to each word. You can select multiple
               tags when uncertain—the solver finds all valid interpretations.
             </p>
           </div>
 
           <div className='text-center'>
-            <div className='w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4'>
-              <span className='text-3xl font-bold text-primary'>3</span>
+            <div className='w-16 h-16 bg-accent-soft rounded-full flex items-center justify-center mx-auto mb-4'>
+              <span className='text-3xl font-bold text-accent'>3</span>
             </div>
             <h3 className='text-xl font-semibold mb-3'>View All Possible Trees</h3>
-            <p className='text-default-600'>
+            <p className='text-muted'>
               The solver automatically computes all valid syntax trees that match your rules and
               annotations. Export or share your results.
             </p>
@@ -245,57 +254,57 @@ const Page = () => {
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>Grammar Notation</h2>
         <Card>
-          <CardBody>
-            <p className='text-default-600 mb-4'>
+          <Card.Content>
+            <p className='text-muted mb-4'>
               Our syntax rules use an EBNF-like notation for maximum flexibility:
             </p>
             <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
               <div className='flex items-start gap-3'>
-                <code className='bg-default-100 px-3 py-1 rounded text-sm font-mono shrink-0'>
+                <code className='bg-surface-secondary px-3 py-1 rounded text-sm font-mono shrink-0'>
                   &#123;A/B&#125;
                 </code>
                 <div>
                   <p className='font-medium'>Set</p>
-                  <p className='text-sm text-default-600'>Choose one of A or B</p>
+                  <p className='text-sm text-muted'>Choose one of A or B</p>
                 </div>
               </div>
               <div className='flex items-start gap-3'>
-                <code className='bg-default-100 px-3 py-1 rounded text-sm font-mono shrink-0'>
+                <code className='bg-surface-secondary px-3 py-1 rounded text-sm font-mono shrink-0'>
                   (A)
                 </code>
                 <div>
                   <p className='font-medium'>Optional</p>
-                  <p className='text-sm text-default-600'>Zero or one occurrence of A</p>
+                  <p className='text-sm text-muted'>Zero or one occurrence of A</p>
                 </div>
               </div>
               <div className='flex items-start gap-3'>
-                <code className='bg-default-100 px-3 py-1 rounded text-sm font-mono shrink-0'>
+                <code className='bg-surface-secondary px-3 py-1 rounded text-sm font-mono shrink-0'>
                   (&#123;A/B&#125;)
                 </code>
                 <div>
                   <p className='font-medium'>Optional Set</p>
-                  <p className='text-sm text-default-600'>Zero or one of A or B</p>
+                  <p className='text-sm text-muted'>Zero or one of A or B</p>
                 </div>
               </div>
               <div className='flex items-start gap-3'>
-                <code className='bg-default-100 px-3 py-1 rounded text-sm font-mono shrink-0'>
+                <code className='bg-surface-secondary px-3 py-1 rounded text-sm font-mono shrink-0'>
                   (A+)
                 </code>
                 <div>
                   <p className='font-medium'>Repeated Optional</p>
-                  <p className='text-sm text-default-600'>Zero or more occurrences of A</p>
+                  <p className='text-sm text-muted'>Zero or more occurrences of A</p>
                 </div>
               </div>
             </div>
-            <p className='text-default-600 mt-4 text-sm'>
+            <p className='text-muted mt-4 text-sm'>
               Example:{' '}
-              <code className='bg-default-100 px-2 py-1 rounded font-mono text-sm'>
+              <code className='bg-surface-secondary px-2 py-1 rounded font-mono text-sm'>
                 VP → (AdvP+) &#123;V/V_Conj&#125; (NP) (PP+)
               </code>{' '}
               means a VP has optional leading adverbs, a required verb, optional NP, and optional
               trailing PPs.
             </p>
-          </CardBody>
+          </Card.Content>
         </Card>
       </div>
 
@@ -303,51 +312,51 @@ const Page = () => {
         <h2 className='text-3xl font-semibold mb-6 text-center'>Key Features</h2>
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>Flexible Grammar System</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Works with any textbook or framework. Customize parts-of-speech and syntax rules to
                 match your specific needs and linguistic theory.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
 
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>Multiple Valid Trees</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Automatically finds all possible interpretations when words have ambiguous
                 parts-of-speech, helping you explore different syntactic analyses.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
 
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>Shareable Workspaces</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Each workspace gets a unique URL. Share your syntax rules, sentences, and trees with
                 classmates, students, or colleagues.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
 
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>Export to Images</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Download your trees as high-quality images for use in papers, presentations, or
                 assignments.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
         </div>
       </div>
@@ -357,110 +366,106 @@ const Page = () => {
 
         <div className='space-y-4'>
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>How do I share my work with others?</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Simply copy the URL from your browser. Each workspace has a unique ID that lets
                 anyone access your syntax rules, sentence, and annotations.
               </p>
-              <p className='text-default-600 mt-2'>
+              <p className='text-muted mt-2'>
                 <strong>Note:</strong> Workspaces are stored on a central server and can be edited
                 by anyone with the URL. Don&apos;t share the link if you want to keep your work
                 private.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
 
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>Can I export my syntax trees?</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Yes! In the Tree Viewer, click the Image button in the top right corner to generate
                 and download a high-quality image of your tree.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
 
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>
                 Why are some rules different from my textbook?
               </h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Some textbook rules can create infinite loops when parsed by a computer. For
                 example, the X-Bar rule N&apos; → N&apos; (PP) could generate an endless chain of
                 N&apos;s. We&apos;ve modified such rules to achieve the intended result without
                 infinite recursion.
               </p>
-              <p className='text-default-600 mt-2'>
+              <p className='text-muted mt-2'>
                 You can always customize the rules to match your specific textbook or framework.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
 
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>Is this project open source?</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 Yes! The code is available on{' '}
                 <a
                   href='https://github.com/adambcomer/lin-tree-solver'
-                  className='text-primary hover:underline'
+                  className='text-accent hover:underline'
                 >
                   GitHub
                 </a>
                 . Contributions and feedback are always welcome.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
 
           <Card>
-            <CardHeader>
+            <Card.Header>
               <h3 className='text-lg font-semibold'>Can I use this for my linguistics homework?</h3>
-            </CardHeader>
-            <CardBody>
-              <p className='text-default-600'>
+            </Card.Header>
+            <Card.Content>
+              <p className='text-muted'>
                 This tool can solve many introductory syntax problems. However, if you&apos;re
                 concerned about academic integrity, we recommend using it as a learning aid to check
                 your work rather than generating answers directly.
               </p>
-            </CardBody>
+            </Card.Content>
           </Card>
         </div>
       </div>
 
-      <div className='py-12 border-t border-default-200'>
+      <div className='py-12 border-t border-border'>
         <div className='text-center'>
           <h2 className='text-2xl font-semibold mb-4'>Need Help?</h2>
-          <p className='text-default-600 mb-6'>Have questions or feedback? Get in touch!</p>
+          <p className='text-muted mb-6'>Have questions or feedback? Get in touch!</p>
           <div className='flex flex-col sm:flex-row gap-4 justify-center'>
-            <Button
-              as='a'
+            <a
               href='mailto:adambcomer@gmail.com?subject=Help Drawing Syntax Tree'
-              variant='bordered'
-              size='lg'
+              className={buttonVariants({ variant: 'outline', size: 'lg' })}
             >
               Email Support
-            </Button>
-            <Button
-              as='a'
+            </a>
+            <a
               href='https://github.com/adambcomer/lin-tree-solver'
               target='_blank'
-              variant='bordered'
-              size='lg'
+              className={buttonVariants({ variant: 'outline', size: 'lg' })}
             >
               View on GitHub
-            </Button>
+            </a>
           </div>
-          <p className='text-sm text-default-500 mt-8'>
+          <p className='text-sm text-muted mt-8'>
             Based on <i>Syntax: A Generative Introduction, Third Edition</i> by Andrew Carnie
           </p>
         </div>

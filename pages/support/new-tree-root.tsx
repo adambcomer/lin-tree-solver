@@ -15,8 +15,7 @@
  */
 
 import { Link } from 'react-router'
-import { Card, CardHeader, CardBody } from '@heroui/card'
-import { Chip } from '@heroui/chip'
+import { Card, Chip } from '@heroui/react'
 
 import editSyntaxRulesJPEG from '/images/new-tree-root/edit_syntax_rules.jpg'
 import editSyntaxRulesAVIF from '/images/new-tree-root/edit_syntax_rules.avif'
@@ -65,7 +64,7 @@ const Page = () => (
   <>
     <div className='text-center py-12'>
       <h1 className='text-5xl font-bold mb-4'>Changing the Root of a Tree</h1>
-      <p className='text-xl text-default-600 max-w-3xl mx-auto'>
+      <p className='text-xl text-muted max-w-3xl mx-auto'>
         Learn how to build syntax trees for individual clauses like noun phrases or verb phrases
         instead of complete sentences.
       </p>
@@ -73,18 +72,18 @@ const Page = () => (
 
     <div className='mb-12'>
       <Card>
-        <CardBody>
-          <p className='text-default-600 mb-4'>
+        <Card.Content>
+          <p className='text-muted mb-4'>
             Sometimes you don&apos;t want to build a tree for a complete sentence, but rather for an
             individual clause within a sentence like a noun phrase or verb phrase. This guide shows
             you how to modify a rule set to build trees that start from a different root.
           </p>
-          <p className='text-default-600'>
+          <p className='text-muted'>
             Most of the time this looks like building a tree where instead of starting at a SP or
             CP, you want to build a tree starting at a NP or VP. To do this, we have to adjust the
             &quot;root&quot; rule to shift the root to our desired clause type.
           </p>
-        </CardBody>
+        </Card.Content>
       </Card>
     </div>
 
@@ -92,14 +91,14 @@ const Page = () => (
       <h2 className='text-3xl font-semibold mb-6 text-center'>Step-by-Step Guide</h2>
 
       <Card>
-        <CardHeader className='flex-col items-start'>
-          <Chip color='primary' variant='flat' className='mb-2'>
+        <Card.Header className='flex-col items-start'>
+          <Chip color='accent' variant='soft' className='mb-2'>
             Step 1
           </Chip>
           <h3 className='text-2xl font-semibold'>Find your Syntax Rules</h3>
-        </CardHeader>
-        <CardBody>
-          <p className='text-default-600 mb-4'>
+        </Card.Header>
+        <Card.Content>
+          <p className='text-muted mb-4'>
             Start by going to the Syntax Rules and clicking the edit button on the Syntax Rule set
             you wish to use.
           </p>
@@ -107,23 +106,23 @@ const Page = () => (
             <source srcSet={editSyntaxRulesJXL} type='image/jxl' />
             <source srcSet={editSyntaxRulesAVIF} type='image/avif' />
             <img
-              className='w-full rounded-lg border-2 border-default-200'
+              className='w-full rounded-lg border-2 border-border'
               src={editSyntaxRulesJPEG}
               alt='Editing the syntax rules'
             />
           </picture>
-        </CardBody>
+        </Card.Content>
       </Card>
 
       <Card>
-        <CardHeader className='flex-col items-start'>
-          <Chip color='primary' variant='flat' className='mb-2'>
+        <Card.Header className='flex-col items-start'>
+          <Chip color='accent' variant='soft' className='mb-2'>
             Step 2
           </Chip>
           <h3 className='text-2xl font-semibold'>Edit the Root Tags</h3>
-        </CardHeader>
-        <CardBody>
-          <p className='text-default-600 mb-4'>
+        </Card.Header>
+        <Card.Content>
+          <p className='text-muted mb-4'>
             Next, edit the root tags for these Syntax Rules. The root tags tell the tree builder
             where to start from to build your tree. The default for the rules{' '}
             <i>
@@ -137,23 +136,23 @@ const Page = () => (
             <source srcSet={editSyntaxRuleJXL} type='image/jxl' />
             <source srcSet={editSyntaxRuleAVIF} type='image/avif' />
             <img
-              className='w-full rounded-lg border-2 border-default-200'
+              className='w-full rounded-lg border-2 border-border'
               src={editSyntaxRuleJPEG}
               alt='Remove root syntax rule'
             />
           </picture>
-        </CardBody>
+        </Card.Content>
       </Card>
 
       <Card>
-        <CardHeader className='flex-col items-start'>
-          <Chip color='primary' variant='flat' className='mb-2'>
+        <Card.Header className='flex-col items-start'>
+          <Chip color='accent' variant='soft' className='mb-2'>
             Step 3
           </Chip>
           <h3 className='text-2xl font-semibold'>Add a New Root</h3>
-        </CardHeader>
-        <CardBody>
-          <p className='text-default-600 mb-4'>
+        </Card.Header>
+        <Card.Content>
+          <p className='text-muted mb-4'>
             Next, add a new root tag to the empty set of root tags. The root tag you wish to set
             must already exist in the list of rules below. If the root you wish to use hasn&apos;t
             been added, add the new rule before modifying the root. In this example, I&apos;m going
@@ -163,23 +162,23 @@ const Page = () => (
             <source srcSet={newSyntaxRuleJXL} type='image/jxl' />
             <source srcSet={newSyntaxRuleAVIF} type='image/avif' />
             <img
-              className='w-full rounded-lg border-2 border-default-200'
+              className='w-full rounded-lg border-2 border-border'
               src={newSyntaxRuleJPEG}
               alt='Add new root syntax rule'
             />
           </picture>
-        </CardBody>
+        </Card.Content>
       </Card>
 
       <Card>
-        <CardHeader className='flex-col items-start'>
-          <Chip color='primary' variant='flat' className='mb-2'>
+        <Card.Header className='flex-col items-start'>
+          <Chip color='accent' variant='soft' className='mb-2'>
             Step 4
           </Chip>
           <h3 className='text-2xl font-semibold'>Save the Rules</h3>
-        </CardHeader>
-        <CardBody>
-          <p className='text-default-600 mb-4'>
+        </Card.Header>
+        <Card.Content>
+          <p className='text-muted mb-4'>
             Finally, click save in the top-right-hand corner. You should now be able to go to the
             Sentence Editor and the Tree Viewer to build and view your new trees. For my example, I
             can now build and view trees that look like this:
@@ -188,27 +187,27 @@ const Page = () => (
             <source srcSet={finalTreeJXL} type='image/jxl' />
             <source srcSet={finalTreeAVIF} type='image/avif' />
             <img
-              className='w-full rounded-lg border-2 border-default-200'
+              className='w-full rounded-lg border-2 border-border'
               src={finalTreeJPEG}
               alt='New tree generated by changing the root syntax rule'
             />
           </picture>
-        </CardBody>
+        </Card.Content>
       </Card>
     </div>
 
-    <div className='py-12 border-t border-default-200'>
+    <div className='py-12 border-t border-border'>
       <div className='text-center'>
         <h2 className='text-2xl font-semibold mb-4'>Need More Help?</h2>
-        <p className='text-default-600 mb-6'>Check out our other guides or contact support.</p>
+        <p className='text-muted mb-6'>Check out our other guides or contact support.</p>
         <div className='flex flex-col sm:flex-row gap-4 justify-center'>
-          <Link to='/support' className='text-primary hover:underline text-lg'>
+          <Link to='/support' className='text-accent hover:underline text-lg'>
             Back to Support
           </Link>
-          <span className='hidden sm:inline text-default-400'>•</span>
+          <span className='hidden sm:inline text-muted'>•</span>
           <a
             href='mailto:adambcomer@gmail.com?subject=Help Changing Tree Root'
-            className='text-primary hover:underline text-lg'
+            className='text-accent hover:underline text-lg'
           >
             Contact Support
           </a>
