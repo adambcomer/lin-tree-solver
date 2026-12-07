@@ -8,6 +8,7 @@ const $Reader = $protobuf.Reader,
 const $Object = $util.global.Object,
   $undefined = $util.global.undefined,
   $Error = $util.global.Error,
+  $RangeError = $util.global.RangeError,
   $Array = $util.global.Array,
   $TypeError = $util.global.TypeError,
   $String = $util.global.String,
@@ -99,7 +100,7 @@ export const Word = ($root.Word = (() => {
     if (!writer) writer = $Writer.create()
     if (_depth === $undefined) _depth = 0
     if (_depth > $util.recursionLimit) throw $Error('max depth exceeded')
-    if (message.text != null && $Object.hasOwnProperty.call(message, 'text'))
+    if (message.text != null && $Object.hasOwnProperty.call(message, 'text') && message.text !== '')
       writer.uint32(/* id 1, wireType 2 =*/ 10).string(message.text)
     if (message.pos != null && message.pos.length)
       for (let i = 0; i < message.pos.length; ++i)
@@ -119,7 +120,7 @@ export const Word = ($root.Word = (() => {
    * @returns {$protobuf.Writer} Writer
    */
   Word.encodeDelimited = function (message, writer) {
-    return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim()
+    return this.encode(message, (writer || $Writer.create()).fork()).ldelim()
   }
 
   /**
@@ -137,9 +138,15 @@ export const Word = ($root.Word = (() => {
     if (!(reader instanceof $Reader)) reader = $Reader.create(reader)
     if (_depth === $undefined) _depth = 0
     if (_depth > $Reader.recursionLimit) throw $Error('max depth exceeded')
-    let end = length === $undefined ? reader.len : reader.pos + length,
-      message = _target || new $root.Word(),
-      value
+    let end, message, value
+    if (length === $undefined) end = reader.len
+    else {
+      end = reader.pos + length
+      if (end > reader.len) throw $RangeError('index out of range')
+      length = reader.len
+      reader.len = end
+    }
+    message = _target || new $root.Word()
     while (reader.pos < end) {
       let start = reader.pos
       let tag = reader.tag()
@@ -168,6 +175,10 @@ export const Word = ($root.Word = (() => {
         ;(message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos))
       }
     }
+    if (length !== $undefined) {
+      if (reader.pos !== end) throw $RangeError('index out of range')
+      reader.len = length
+    }
     if (_end !== $undefined) throw $Error('missing end group')
     return message
   }
@@ -184,7 +195,7 @@ export const Word = ($root.Word = (() => {
    */
   Word.decodeDelimited = function (reader) {
     if (!(reader instanceof $Reader)) reader = new $Reader(reader)
-    return this.decode(reader, reader.uint32())
+    return this.decode(reader, reader.size())
   }
 
   /**
@@ -381,7 +392,7 @@ export const Sentence = ($root.Sentence = (() => {
    * @returns {$protobuf.Writer} Writer
    */
   Sentence.encodeDelimited = function (message, writer) {
-    return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim()
+    return this.encode(message, (writer || $Writer.create()).fork()).ldelim()
   }
 
   /**
@@ -399,8 +410,15 @@ export const Sentence = ($root.Sentence = (() => {
     if (!(reader instanceof $Reader)) reader = $Reader.create(reader)
     if (_depth === $undefined) _depth = 0
     if (_depth > $Reader.recursionLimit) throw $Error('max depth exceeded')
-    let end = length === $undefined ? reader.len : reader.pos + length,
-      message = _target || new $root.Sentence()
+    let end, message
+    if (length === $undefined) end = reader.len
+    else {
+      end = reader.pos + length
+      if (end > reader.len) throw $RangeError('index out of range')
+      length = reader.len
+      reader.len = end
+    }
+    message = _target || new $root.Sentence()
     while (reader.pos < end) {
       let start = reader.pos
       let tag = reader.tag()
@@ -413,7 +431,7 @@ export const Sentence = ($root.Sentence = (() => {
         case 1: {
           if (wireType !== 2) break
           if (!(message.words && message.words.length)) message.words = []
-          message.words.push($root.Word.decode(reader, reader.uint32(), $undefined, _depth + 1))
+          message.words.push($root.Word.decode(reader, reader.size(), $undefined, _depth + 1))
           continue
         }
       }
@@ -422,6 +440,10 @@ export const Sentence = ($root.Sentence = (() => {
         $util.makeProp(message, '$unknowns', false)
         ;(message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos))
       }
+    }
+    if (length !== $undefined) {
+      if (reader.pos !== end) throw $RangeError('index out of range')
+      reader.len = length
     }
     if (_end !== $undefined) throw $Error('missing end group')
     return message
@@ -439,7 +461,7 @@ export const Sentence = ($root.Sentence = (() => {
    */
   Sentence.decodeDelimited = function (reader) {
     if (!(reader instanceof $Reader)) reader = new $Reader(reader)
-    return this.decode(reader, reader.uint32())
+    return this.decode(reader, reader.size())
   }
 
   /**
@@ -634,9 +656,17 @@ export const Tag = ($root.Tag = (() => {
     if (message.values != null && message.values.length)
       for (let i = 0; i < message.values.length; ++i)
         writer.uint32(/* id 1, wireType 2 =*/ 10).string(message.values[i])
-    if (message.optional != null && $Object.hasOwnProperty.call(message, 'optional'))
+    if (
+      message.optional != null &&
+      $Object.hasOwnProperty.call(message, 'optional') &&
+      message.optional !== false
+    )
       writer.uint32(/* id 2, wireType 0 =*/ 16).bool(message.optional)
-    if (message.repeated != null && $Object.hasOwnProperty.call(message, 'repeated'))
+    if (
+      message.repeated != null &&
+      $Object.hasOwnProperty.call(message, 'repeated') &&
+      message.repeated !== false
+    )
       writer.uint32(/* id 3, wireType 0 =*/ 24).bool(message.repeated)
     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, '$unknowns'))
       for (let i = 0; i < message.$unknowns.length; ++i) writer.raw(message.$unknowns[i])
@@ -653,7 +683,7 @@ export const Tag = ($root.Tag = (() => {
    * @returns {$protobuf.Writer} Writer
    */
   Tag.encodeDelimited = function (message, writer) {
-    return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim()
+    return this.encode(message, (writer || $Writer.create()).fork()).ldelim()
   }
 
   /**
@@ -671,9 +701,15 @@ export const Tag = ($root.Tag = (() => {
     if (!(reader instanceof $Reader)) reader = $Reader.create(reader)
     if (_depth === $undefined) _depth = 0
     if (_depth > $Reader.recursionLimit) throw $Error('max depth exceeded')
-    let end = length === $undefined ? reader.len : reader.pos + length,
-      message = _target || new $root.Tag(),
-      value
+    let end, message, value
+    if (length === $undefined) end = reader.len
+    else {
+      end = reader.pos + length
+      if (end > reader.len) throw $RangeError('index out of range')
+      length = reader.len
+      reader.len = end
+    }
+    message = _target || new $root.Tag()
     while (reader.pos < end) {
       let start = reader.pos
       let tag = reader.tag()
@@ -708,6 +744,10 @@ export const Tag = ($root.Tag = (() => {
         ;(message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos))
       }
     }
+    if (length !== $undefined) {
+      if (reader.pos !== end) throw $RangeError('index out of range')
+      reader.len = length
+    }
     if (_end !== $undefined) throw $Error('missing end group')
     return message
   }
@@ -724,7 +764,7 @@ export const Tag = ($root.Tag = (() => {
    */
   Tag.decodeDelimited = function (reader) {
     if (!(reader instanceof $Reader)) reader = new $Reader(reader)
-    return this.decode(reader, reader.uint32())
+    return this.decode(reader, reader.size())
   }
 
   /**
@@ -915,7 +955,7 @@ export const Rule = ($root.Rule = (() => {
     if (!writer) writer = $Writer.create()
     if (_depth === $undefined) _depth = 0
     if (_depth > $util.recursionLimit) throw $Error('max depth exceeded')
-    if (message.name != null && $Object.hasOwnProperty.call(message, 'name'))
+    if (message.name != null && $Object.hasOwnProperty.call(message, 'name') && message.name !== '')
       writer.uint32(/* id 1, wireType 2 =*/ 10).string(message.name)
     if (message.tags != null && message.tags.length)
       for (let i = 0; i < message.tags.length; ++i)
@@ -939,7 +979,7 @@ export const Rule = ($root.Rule = (() => {
    * @returns {$protobuf.Writer} Writer
    */
   Rule.encodeDelimited = function (message, writer) {
-    return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim()
+    return this.encode(message, (writer || $Writer.create()).fork()).ldelim()
   }
 
   /**
@@ -957,9 +997,15 @@ export const Rule = ($root.Rule = (() => {
     if (!(reader instanceof $Reader)) reader = $Reader.create(reader)
     if (_depth === $undefined) _depth = 0
     if (_depth > $Reader.recursionLimit) throw $Error('max depth exceeded')
-    let end = length === $undefined ? reader.len : reader.pos + length,
-      message = _target || new $root.Rule(),
-      value
+    let end, message, value
+    if (length === $undefined) end = reader.len
+    else {
+      end = reader.pos + length
+      if (end > reader.len) throw $RangeError('index out of range')
+      length = reader.len
+      reader.len = end
+    }
+    message = _target || new $root.Rule()
     while (reader.pos < end) {
       let start = reader.pos
       let tag = reader.tag()
@@ -978,7 +1024,7 @@ export const Rule = ($root.Rule = (() => {
         case 2: {
           if (wireType !== 2) break
           if (!(message.tags && message.tags.length)) message.tags = []
-          message.tags.push($root.Tag.decode(reader, reader.uint32(), $undefined, _depth + 1))
+          message.tags.push($root.Tag.decode(reader, reader.size(), $undefined, _depth + 1))
           continue
         }
       }
@@ -987,6 +1033,10 @@ export const Rule = ($root.Rule = (() => {
         $util.makeProp(message, '$unknowns', false)
         ;(message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos))
       }
+    }
+    if (length !== $undefined) {
+      if (reader.pos !== end) throw $RangeError('index out of range')
+      reader.len = length
     }
     if (_end !== $undefined) throw $Error('missing end group')
     return message
@@ -1004,7 +1054,7 @@ export const Rule = ($root.Rule = (() => {
    */
   Rule.decodeDelimited = function (reader) {
     if (!(reader instanceof $Reader)) reader = new $Reader(reader)
-    return this.decode(reader, reader.uint32())
+    return this.decode(reader, reader.size())
   }
 
   /**
@@ -1233,7 +1283,7 @@ export const RuleSet = ($root.RuleSet = (() => {
    * @returns {$protobuf.Writer} Writer
    */
   RuleSet.encodeDelimited = function (message, writer) {
-    return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim()
+    return this.encode(message, (writer || $Writer.create()).fork()).ldelim()
   }
 
   /**
@@ -1251,8 +1301,15 @@ export const RuleSet = ($root.RuleSet = (() => {
     if (!(reader instanceof $Reader)) reader = $Reader.create(reader)
     if (_depth === $undefined) _depth = 0
     if (_depth > $Reader.recursionLimit) throw $Error('max depth exceeded')
-    let end = length === $undefined ? reader.len : reader.pos + length,
-      message = _target || new $root.RuleSet()
+    let end, message
+    if (length === $undefined) end = reader.len
+    else {
+      end = reader.pos + length
+      if (end > reader.len) throw $RangeError('index out of range')
+      length = reader.len
+      reader.len = end
+    }
+    message = _target || new $root.RuleSet()
     while (reader.pos < end) {
       let start = reader.pos
       let tag = reader.tag()
@@ -1277,7 +1334,7 @@ export const RuleSet = ($root.RuleSet = (() => {
         case 3: {
           if (wireType !== 2) break
           if (!(message.rules && message.rules.length)) message.rules = []
-          message.rules.push($root.Rule.decode(reader, reader.uint32(), $undefined, _depth + 1))
+          message.rules.push($root.Rule.decode(reader, reader.size(), $undefined, _depth + 1))
           continue
         }
       }
@@ -1286,6 +1343,10 @@ export const RuleSet = ($root.RuleSet = (() => {
         $util.makeProp(message, '$unknowns', false)
         ;(message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos))
       }
+    }
+    if (length !== $undefined) {
+      if (reader.pos !== end) throw $RangeError('index out of range')
+      reader.len = length
     }
     if (_end !== $undefined) throw $Error('missing end group')
     return message
@@ -1303,7 +1364,7 @@ export const RuleSet = ($root.RuleSet = (() => {
    */
   RuleSet.decodeDelimited = function (reader) {
     if (!(reader instanceof $Reader)) reader = new $Reader(reader)
-    return this.decode(reader, reader.uint32())
+    return this.decode(reader, reader.size())
   }
 
   /**
