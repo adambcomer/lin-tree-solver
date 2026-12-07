@@ -19,6 +19,7 @@ import { HeroUIProvider } from '@heroui/system'
 import { ToastProvider } from '@heroui/toast'
 
 import type { Route } from './+types/root'
+import { ErrorPage } from './ErrorPage'
 import favicon from './favicon.ico'
 import './style.css'
 
@@ -80,13 +81,36 @@ const App = () => <Outlet />
 
 export default App
 
-export const ErrorBoundary = ({ error }: Route.ErrorBoundaryProps) => {
-  if (isRouteErrorResponse(error)) {
-    if (error.status === 404) {
-      return <p>{typeof error.data === 'string' ? error.data : '404 Page Not Found'}</p>
-    }
-    return <p>{`${error.status} ${error.statusText}`}</p>
+export const ErrorBoundary = ({ error, params }: Route.ErrorBoundaryProps) => {
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return (
+      <ErrorPage
+        status={404}
+        title={params.workspace ? 'Workspace Not Found' : 'Page Not Found'}
+        description={
+          params.workspace
+            ? "We couldn't find a workspace at this link. Check that the URL was copied in full, or start a new tree from the home page."
+            : "This URL doesn't parse. No rule in our grammar derives it, so there's no tree to show here."
+        }
+      />
+    )
   }
 
-  return <p>500 Internal Server Error</p>
+  if (isRouteErrorResponse(error)) {
+    return (
+      <ErrorPage
+        status={error.status}
+        title={error.statusText || 'Something Went Wrong'}
+        description='Something went wrong while loading this page. Please try again in a moment.'
+      />
+    )
+  }
+
+  return (
+    <ErrorPage
+      status={500}
+      title='Something Went Wrong'
+      description='An unexpected error occurred while loading this page. Please try again in a moment.'
+    />
+  )
 }
