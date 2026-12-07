@@ -26,7 +26,6 @@ import {
   useRef,
   useState
 } from 'react'
-import FontFaceObserver from 'fontfaceobserver'
 import { getColor } from './colors'
 import { isNode, isWordNode, Node, WordNode } from './types'
 import { Ruleset } from './useWorkspace'
@@ -66,12 +65,10 @@ const TreeCanvas = (props: TreeCanvasProps, ref: ForwardedRef<HTMLCanvasElement>
   }, [canvas, ref])
 
   useEffect(() => {
-    const font1 = new FontFaceObserver('Noto Sans Mono')
-    const font2 = new FontFaceObserver('Noto Sans Mono', {
-      weight: 500
-    })
-
-    void Promise.all([font1.load(), font2.load()]).then(() => {
+    void Promise.all([
+      document.fonts.load("1em 'Noto Sans Mono'"),
+      document.fonts.load("500 1em 'Noto Sans Mono'")
+    ]).then(() => {
       if (canvas.current == null) return
       setCanvasSize({
         width: canvas.current.clientWidth * 4,
