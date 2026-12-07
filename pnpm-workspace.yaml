@@ -1,3 +1,4 @@
 allowBuilds:
   '@heroui/shared-utils': true
   esbuild: true
+saveExact: true

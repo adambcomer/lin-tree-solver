@@ -14,11 +14,10 @@
  * limitations under the License.
  */
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 
 const useDebounce = <T>(value: T, delay: number, cb: (value: T) => void) => {
-  const cbRef = useRef(cb)
-  cbRef.current = cb
+  const onSettled = useEffectEvent(cb)
 
   const isFirstRender = useRef(true)
 
@@ -29,7 +28,7 @@ const useDebounce = <T>(value: T, delay: number, cb: (value: T) => void) => {
     }
 
     const timer = setTimeout(() => {
-      cbRef.current(value)
+      onSettled(value)
     }, delay)
 
     return () => {
