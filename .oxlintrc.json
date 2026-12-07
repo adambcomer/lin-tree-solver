@@ -28,7 +28,6 @@
   },
   "ignorePatterns": [
     "vite.config.ts",
-    "hero.ts",
     "server.js",
     "pages/builder/compile-grammar.js",
     "pages/builder/parser.ts",

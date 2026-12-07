@@ -36,7 +36,7 @@ After adding or renaming a route in `pages/routes.ts`, run `pnpm exec react-rout
 ### Stack
 
 React 19 + React Router v8 in framework mode (SSR), served by Express 5, with better-sqlite3 for
-storage, HeroUI + Tailwind CSS 4 for the UI, and Nearley for parsing.
+storage, HeroUI v3 (`@heroui/react`) + Tailwind CSS 4 for the UI, and Nearley for parsing.
 
 ### Server bootstrap
 

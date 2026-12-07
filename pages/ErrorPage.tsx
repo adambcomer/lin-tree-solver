@@ -15,9 +15,7 @@
  */
 
 import { Link } from 'react-router'
-import { Button } from '@heroui/button'
-import { Card, CardBody } from '@heroui/card'
-import { Chip } from '@heroui/chip'
+import { buttonVariants, Card, Chip } from '@heroui/react'
 
 import { colors } from './builder/colors'
 
@@ -62,7 +60,7 @@ const NotFoundTree = () => (
         y1={nodes[from].y + 14}
         x2={nodes[to].x}
         y2={nodes[to].y - 14}
-        className='stroke-default-400'
+        className='stroke-muted'
         strokeWidth={2}
         strokeLinecap='round'
       />
@@ -126,23 +124,23 @@ export const ErrorPage = ({ status, title, description }: ErrorPageProps) => (
   <div className='flex flex-col items-center text-center py-12 md:py-20'>
     {status === 404 && (
       <Card className='w-full max-w-md mb-10'>
-        <CardBody className='p-6 md:p-8'>
+        <Card.Content className='p-6 md:p-8'>
           <NotFoundTree />
-        </CardBody>
+        </Card.Content>
       </Card>
     )}
-    <Chip color={status === 404 ? 'primary' : 'danger'} variant='flat' className='mb-4'>
+    <Chip color={status === 404 ? 'accent' : 'danger'} variant='soft' className='mb-4'>
       Error {status}
     </Chip>
     <h1 className='text-4xl md:text-5xl font-bold mb-4'>{title}</h1>
-    <p className='text-lg md:text-xl text-default-600 max-w-2xl mb-8'>{description}</p>
+    <p className='text-lg md:text-xl text-muted max-w-2xl mb-8'>{description}</p>
     <div className='flex flex-col sm:flex-row gap-4 justify-center'>
-      <Button as={Link} to='/' color='primary' size='lg'>
+      <Link to='/' className={buttonVariants({ variant: 'primary', size: 'lg' })}>
         Back to Home
-      </Button>
-      <Button as={Link} to='/support' variant='bordered' size='lg'>
+      </Link>
+      <Link to='/support' className={buttonVariants({ variant: 'outline', size: 'lg' })}>
         Support &amp; Guides
-      </Button>
+      </Link>
     </div>
   </div>
 )
