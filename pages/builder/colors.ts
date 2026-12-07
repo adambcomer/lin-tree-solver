@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2022 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,28 +14,18 @@
  * limitations under the License.
  */
 
-import { useEffect, useRef } from 'react'
+export const colors = [
+  '#2d7ff9',
+  '#18bfff',
+  '#20d9d2',
+  '#ff08c2',
+  '#f82b60',
+  '#ff6f2c',
+  '#fcb400',
+  '#20c933',
+  '#8b46ff'
+]
 
-const useDebounce = <T>(value: T, delay: number, cb: (value: T) => void) => {
-  const cbRef = useRef(cb)
-  cbRef.current = cb
-
-  const isFirstRender = useRef(true)
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
-
-    const timer = setTimeout(() => {
-      cbRef.current(value)
-    }, delay)
-
-    return () => {
-      clearTimeout(timer)
-    }
-  }, [value, delay])
+export function getColor(hash: number): string {
+  return colors[hash % colors.length]
 }
-
-export default useDebounce

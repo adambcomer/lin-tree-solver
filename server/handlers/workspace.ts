@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2025 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,10 +28,10 @@ import { randomUUID } from 'node:crypto'
 
 export const router = Router()
 
-type WorkspacePostReqest = Request<unknown, unknown, { type: unknown }>
+type WorkspacePostReqest = Request<unknown, unknown, { type: unknown } | undefined>
 
 router.post('/', (req: WorkspacePostReqest, res) => {
-  if (!isRuleSetType(req.body.type)) {
+  if (!isRuleSetType(req.body?.type)) {
     res.sendStatus(422)
     return
   }
@@ -53,16 +53,20 @@ router.get('/:id', (req, res) => {
   res.send(workspace)
 })
 
-type WorkspacePutReqest = Request<{ id: string }, unknown, { ruleset: unknown; sentence: unknown }>
+type WorkspacePutReqest = Request<
+  { id: string },
+  unknown,
+  { ruleset: unknown; sentence: unknown } | undefined
+>
 
 router.put('/:id', (req: WorkspacePutReqest, res) => {
-  const ruleset: unknown = req.body.ruleset
+  const ruleset: unknown = req.body?.ruleset
   if (!isRuleSet(ruleset)) {
     res.sendStatus(422)
     return
   }
 
-  const sentence: unknown = req.body.sentence
+  const sentence: unknown = req.body?.sentence
   if (!isSentence(sentence)) {
     res.sendStatus(422)
     return

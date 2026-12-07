@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2025 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,10 +14,28 @@
  * limitations under the License.
  */
 
-import type { Config } from 'vike/types'
+import { useEffect, useRef } from 'react'
 
-export const config = {
-  title: 'Sharing Trees | Linguistics Tree Solver',
-  description:
-    'Learn how to share your syntax trees with classmates, students, or colleagues using workspace URLs.'
-} satisfies Config
+const useDebounce = <T>(value: T, delay: number, cb: (value: T) => void) => {
+  const cbRef = useRef(cb)
+  cbRef.current = cb
+
+  const isFirstRender = useRef(true)
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false
+      return
+    }
+
+    const timer = setTimeout(() => {
+      cbRef.current(value)
+    }, delay)
+
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [value, delay])
+}
+
+export default useDebounce

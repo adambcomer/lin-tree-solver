@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2025 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,22 +14,39 @@
  * limitations under the License.
  */
 
-import { Head } from 'vike-react/Head'
+import { Link } from 'react-router'
 import { Card, CardHeader, CardBody } from '@heroui/card'
 import { Chip } from '@heroui/chip'
 
+import treeJPEG from '/images/tree.jpeg'
+
+import type { Route } from './+types/sharing-trees'
+
+export const meta: Route.MetaFunction = () => [
+  { title: 'Sharing Trees | Linguistics Tree Solver' },
+  { property: 'og:title', content: 'Sharing Trees | Linguistics Tree Solver' },
+  {
+    name: 'description',
+    content:
+      'Learn how to share your syntax trees with classmates, students, or colleagues using workspace URLs.'
+  },
+  {
+    property: 'og:description',
+    content:
+      'Learn how to share your syntax trees with classmates, students, or colleagues using workspace URLs.'
+  },
+  {
+    tagName: 'link',
+    rel: 'canonical',
+    href: 'https://lin-tree-solver.adambcomer.com/support/sharing-trees'
+  },
+  { property: 'og:type', content: 'website' },
+  { property: 'og:url', content: 'https://lin-tree-solver.adambcomer.com/support/sharing-trees' },
+  { property: 'og:image', content: `https://lin-tree-solver.adambcomer.com${treeJPEG}` }
+]
+
 const Page = () => (
   <>
-    <Head>
-      <link rel='canonical' href='https://lin-tree-solver.adambcomer.com/support/sharing-trees' />
-      <meta property='og:type' content='website' />
-      <meta
-        property='og:url'
-        content='https://lin-tree-solver.adambcomer.com/support/sharing-trees'
-      />
-    </Head>
-
-    {/* Hero Section */}
     <div className='text-center py-12'>
       <h1 className='text-5xl font-bold mb-4'>Sharing Parse Trees</h1>
       <p className='text-xl text-default-600 max-w-3xl mx-auto'>
@@ -37,7 +54,6 @@ const Page = () => (
       </p>
     </div>
 
-    {/* How to Share */}
     <div className='mb-12'>
       <h2 className='text-3xl font-semibold mb-6 text-center'>How to Share</h2>
       <Card>
@@ -67,7 +83,6 @@ const Page = () => (
       </Card>
     </div>
 
-    {/* What Gets Shared */}
     <div className='mb-12'>
       <h2 className='text-3xl font-semibold mb-6 text-center'>What Gets Shared</h2>
       <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
@@ -109,7 +124,6 @@ const Page = () => (
       </div>
     </div>
 
-    {/* Important Note */}
     <div className='mb-12'>
       <Card className='border-2 border-warning'>
         <CardHeader className='flex-col items-start'>
@@ -133,15 +147,14 @@ const Page = () => (
       </Card>
     </div>
 
-    {/* Back to Support */}
     <div className='py-12 border-t border-default-200'>
       <div className='text-center'>
         <h2 className='text-2xl font-semibold mb-4'>Need More Help?</h2>
         <p className='text-default-600 mb-6'>Check out our other guides or contact support.</p>
         <div className='flex flex-col sm:flex-row gap-4 justify-center'>
-          <a href='/support' className='text-primary hover:underline text-lg'>
+          <Link to='/support' className='text-primary hover:underline text-lg'>
             Back to Support
-          </a>
+          </Link>
           <span className='hidden sm:inline text-default-400'>•</span>
           <a
             href='mailto:adambcomer@gmail.com?subject=Help Sharing Trees'

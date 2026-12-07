@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2025 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Head } from 'vike-react/Head'
+import { Link } from 'react-router'
 import { Card, CardHeader, CardBody } from '@heroui/card'
 import { Chip } from '@heroui/chip'
 
@@ -34,18 +34,35 @@ import finalTreeJPEG from '/images/new-tree-root/final_tree.jpg'
 import finalTreeAVIF from '/images/new-tree-root/final_tree.avif'
 import finalTreeJXL from '/images/new-tree-root/final_tree.jxl'
 
+import treeJPEG from '/images/tree.jpeg'
+
+import type { Route } from './+types/new-tree-root'
+
+export const meta: Route.MetaFunction = () => [
+  { title: 'Changing the Root of a Tree | Linguistics Tree Solver' },
+  { property: 'og:title', content: 'Changing the Root of a Tree | Linguistics Tree Solver' },
+  {
+    name: 'description',
+    content:
+      'Learn how to modify your rule set to build syntax trees for individual clauses like noun phrases or verb phrases.'
+  },
+  {
+    property: 'og:description',
+    content:
+      'Learn how to modify your rule set to build syntax trees for individual clauses like noun phrases or verb phrases.'
+  },
+  {
+    tagName: 'link',
+    rel: 'canonical',
+    href: 'https://lin-tree-solver.adambcomer.com/support/new-tree-root'
+  },
+  { property: 'og:type', content: 'website' },
+  { property: 'og:url', content: 'https://lin-tree-solver.adambcomer.com/support/new-tree-root' },
+  { property: 'og:image', content: `https://lin-tree-solver.adambcomer.com${treeJPEG}` }
+]
+
 const Page = () => (
   <>
-    <Head>
-      <link rel='canonical' href='https://lin-tree-solver.adambcomer.com/support/new-tree-root' />
-      <meta property='og:type' content='website' />
-      <meta
-        property='og:url'
-        content='https://lin-tree-solver.adambcomer.com/support/new-tree-root'
-      />
-    </Head>
-
-    {/* Hero Section */}
     <div className='text-center py-12'>
       <h1 className='text-5xl font-bold mb-4'>Changing the Root of a Tree</h1>
       <p className='text-xl text-default-600 max-w-3xl mx-auto'>
@@ -54,7 +71,6 @@ const Page = () => (
       </p>
     </div>
 
-    {/* Introduction */}
     <div className='mb-12'>
       <Card>
         <CardBody>
@@ -72,11 +88,9 @@ const Page = () => (
       </Card>
     </div>
 
-    {/* Step-by-step Guide */}
     <div className='space-y-8 mb-16'>
       <h2 className='text-3xl font-semibold mb-6 text-center'>Step-by-Step Guide</h2>
 
-      {/* Step 1 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -101,7 +115,6 @@ const Page = () => (
         </CardBody>
       </Card>
 
-      {/* Step 2 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -132,7 +145,6 @@ const Page = () => (
         </CardBody>
       </Card>
 
-      {/* Step 3 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -159,7 +171,6 @@ const Page = () => (
         </CardBody>
       </Card>
 
-      {/* Step 4 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -186,15 +197,14 @@ const Page = () => (
       </Card>
     </div>
 
-    {/* Back to Support */}
     <div className='py-12 border-t border-default-200'>
       <div className='text-center'>
         <h2 className='text-2xl font-semibold mb-4'>Need More Help?</h2>
         <p className='text-default-600 mb-6'>Check out our other guides or contact support.</p>
         <div className='flex flex-col sm:flex-row gap-4 justify-center'>
-          <a href='/support' className='text-primary hover:underline text-lg'>
+          <Link to='/support' className='text-primary hover:underline text-lg'>
             Back to Support
-          </a>
+          </Link>
           <span className='hidden sm:inline text-default-400'>•</span>
           <a
             href='mailto:adambcomer@gmail.com?subject=Help Changing Tree Root'

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2025 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -128,7 +128,6 @@ export const tagToString = (tag: Tag) => {
 }
 
 interface RulesetData {
-  name: string
   roots: string[]
   pos: string[]
   rules: Rule[]
@@ -258,8 +257,8 @@ export interface Response {
   id: string
   sentence: SentenceData
   ruleset: RulesetData
-  created_at: Date
-  updated_at: Date
+  createdAt: Date
+  updatedAt: Date
 }
 
 export const useWorkspace = (initialData: Response) => {

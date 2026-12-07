@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2026 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,21 +14,11 @@
  * limitations under the License.
  */
 
-import { ReactNode } from 'react'
-import { HeroUIProvider } from '@heroui/system'
-import { ToastProvider } from '@heroui/toast'
-
-import './style.css'
-
-interface LayoutProps {
-  children: ReactNode
+export enum RuleSetType {
+  Basic = 'basic',
+  XBar = 'xbar',
+  DPHypothesis = 'dphypothesis'
 }
 
-export const Layout = ({ children }: LayoutProps) => {
-  return (
-    <HeroUIProvider>
-      <ToastProvider />
-      <div className='max-w-screen-2xl mx-auto p-4 2xl:p-8'>{children}</div>
-    </HeroUIProvider>
-  )
-}
+export const isRuleSetType = (value: unknown): value is RuleSetType =>
+  Object.values(RuleSetType).includes(value as RuleSetType)

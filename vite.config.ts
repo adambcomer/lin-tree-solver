@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2025 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,10 +15,18 @@
  */
 
 import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import vike from 'vike/plugin'
+import { reactRouter } from '@react-router/dev/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [tailwindcss(), react(), vike()]
+  environments: {
+    ssr: {
+      build: {
+        rollupOptions: {
+          input: './server/app.ts'
+        }
+      }
+    }
+  },
+  plugins: [tailwindcss(), reactRouter()]
 })

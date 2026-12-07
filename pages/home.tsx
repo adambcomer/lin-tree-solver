@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Adam Bishop Comer
+ * Copyright 2025 Adam Comer
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,25 +18,39 @@ import { useState } from 'react'
 import { Button } from '@heroui/button'
 import { Card, CardHeader, CardBody, CardFooter } from '@heroui/card'
 import { Chip } from '@heroui/chip'
-import { navigate } from 'vike/client/router'
+import { useNavigate } from 'react-router'
 import { addToast } from '@heroui/toast'
-import { Head } from 'vike-react/Head'
+
+import type { Route } from './+types/home'
+import { RuleSetType } from '../repo/ruleset-type'
 
 import treeJPEG from '/images/tree.jpeg'
 import treeAVIF from '/images/tree.avif'
 import treeJXL from '/images/tree.jxl'
 
-enum RuleSetType {
-  Basic = 'basic',
-  XBar = 'xbar',
-  DPHypothesis = 'dphypothesis'
-}
-
 interface CreatWorkspaceResponse {
   id: string
 }
 
+export const meta: Route.MetaFunction = () => [
+  { title: 'Linguistics Tree Solver' },
+  { property: 'og:title', content: 'Linguistics Tree Solver' },
+  {
+    name: 'description',
+    content: 'Automatically build trees based on linguistic syntax rules.'
+  },
+  {
+    property: 'og:description',
+    content: 'Automatically build trees based on linguistic syntax rules.'
+  },
+  { tagName: 'link', rel: 'canonical', href: 'https://lin-tree-solver.adambcomer.com' },
+  { property: 'og:type', content: 'website' },
+  { property: 'og:url', content: 'https://lin-tree-solver.adambcomer.com' },
+  { property: 'og:image', content: `https://lin-tree-solver.adambcomer.com${treeJPEG}` }
+]
+
 const Page = () => {
+  const navigate = useNavigate()
   const [basicTreeLoading, setBasicTreeLoading] = useState(false)
   const [xbarTreeLoading, setXBarTreeLoading] = useState(false)
   const [dphypothesisTreeLoading, setDPHypothesisTreeLoading] = useState(false)
@@ -64,22 +78,6 @@ const Page = () => {
 
   return (
     <>
-      <Head>
-        <title>Linguistics Tree Solver</title>
-        <meta
-          name='description'
-          content='Automatically build trees based on linguistic syntax rules.'
-        />
-        <meta
-          property='og:description'
-          content='Automatically build trees based on linguistic syntax rules.'
-        />
-        <link rel='canonical' href='https://lin-tree-solver.adambcomer.com' />
-        <meta property='og:type' content='website' />
-        <meta property='og:url' content='https://lin-tree-solver.adambcomer.com' />
-      </Head>
-
-      {/* Hero Section */}
       <div className='text-center py-12'>
         <h1 className='text-5xl font-bold mb-4'>Linguistics Tree Solver</h1>
         <p className='text-xl text-default-600 mb-2'>
@@ -91,7 +89,6 @@ const Page = () => {
         </p>
       </div>
 
-      {/* Quick Start Cards */}
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>Get Started</h2>
         <p className='text-center text-default-600 mb-8 max-w-2xl mx-auto'>
@@ -183,7 +180,6 @@ const Page = () => {
         </div>
       </div>
 
-      {/* Example Tree Image */}
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>Example Output</h2>
 
@@ -204,7 +200,6 @@ const Page = () => {
         </Card>
       </div>
 
-      {/* How It Works */}
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>How It Works</h2>
         <p className='text-center text-default-600 mb-8 max-w-2xl mx-auto'>
@@ -247,7 +242,6 @@ const Page = () => {
         </div>
       </div>
 
-      {/* Grammar Notation Guide */}
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>Grammar Notation</h2>
         <Card>
@@ -305,7 +299,6 @@ const Page = () => {
         </Card>
       </div>
 
-      {/* Features */}
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>Key Features</h2>
         <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
@@ -359,7 +352,6 @@ const Page = () => {
         </div>
       </div>
 
-      {/* FAQ Section */}
       <div className='mb-16'>
         <h2 className='text-3xl font-semibold mb-6 text-center'>Frequently Asked Questions</h2>
 
@@ -445,7 +437,6 @@ const Page = () => {
         </div>
       </div>
 
-      {/* Footer/Resources */}
       <div className='py-12 border-t border-default-200'>
         <div className='text-center'>
           <h2 className='text-2xl font-semibold mb-4'>Need Help?</h2>
