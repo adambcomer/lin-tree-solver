@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-import { useEffect } from 'react'
-import { data as routeData } from 'react-router'
+import { type ReactNode, useEffect } from 'react'
+import { data as routeData, Link } from 'react-router'
 import { type Response, useWorkspace } from './useWorkspace'
 import { RulesetEditor } from './RulesetEditor'
 import { SentenceEditor } from './SentenceEdtitor'
@@ -80,15 +80,33 @@ export const meta: Route.MetaFunction = ({ loaderData, params }) => {
     { tagName: 'link', rel: 'canonical', href: url },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: url },
-    { property: 'og:image', content: treeJPEG }
+    { property: 'og:image', content: `https://lin-tree-solver.adambcomer.com${treeJPEG}` }
   ]
 }
 
-const Page = ({ loaderData, params }: Route.ComponentProps) => {
+interface StepHeaderProps {
+  step: number
+  title: string
+  children: ReactNode
+}
+
+const StepHeader = ({ step, title, children }: StepHeaderProps) => (
+  <div className='flex items-start gap-4 mb-4'>
+    <div className='flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-xl shrink-0'>
+      {step}
+    </div>
+    <div className='flex flex-col'>
+      <h2 className='text-3xl font-semibold'>{title}</h2>
+      <p className='text-default-600 text-sm mt-1'>{children}</p>
+    </div>
+  </div>
+)
+
+const Builder = ({ loaderData }: Route.ComponentProps) => {
   const { data, updateSentence, updateRuleset } = useWorkspace(loaderData)
 
   useDebounce(data, 500, (value) => {
-    void fetch(`/api/workspaces/${params.workspace}`, {
+    void fetch(`/api/workspaces/${loaderData.id}`, {
       headers: {
         'Content-Type': 'application/json'
       },
@@ -122,7 +140,6 @@ const Page = ({ loaderData, params }: Route.ComponentProps) => {
 
   return (
     <>
-      {/* Hero Section */}
       <div className='text-center py-12'>
         <h1 className='text-5xl font-bold mb-4'>Linguistics Tree Solver</h1>
         <p className='text-lg text-default-600 max-w-3xl mx-auto mb-4'>
@@ -130,41 +147,23 @@ const Page = ({ loaderData, params }: Route.ComponentProps) => {
           create your parse tree.
         </p>
         <Chip variant='flat' className='font-mono min-w-auto max-w-full overflow-scroll'>
-          Workspace: {params.workspace}
+          Workspace: {loaderData.id}
         </Chip>
       </div>
 
-      {/* Step 1: Build Rule Set */}
       <div className='mt-16'>
-        <div className='flex items-start gap-4 mb-4'>
-          <div className='flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-xl shrink-0'>
-            1
-          </div>
-          <div className='flex flex-col'>
-            <h2 className='text-3xl font-semibold'>Build Rule Set</h2>
-            <p className='text-default-600 text-sm mt-1'>
-              Define your grammar by specifying parts of speech (POS), syntax rules, and root tags.
-              Click on each section to expand and edit.
-            </p>
-          </div>
-        </div>
+        <StepHeader step={1} title='Build Rule Set'>
+          Define your grammar by specifying parts of speech (POS), syntax rules, and root tags.
+          Click on each section to expand and edit.
+        </StepHeader>
         <RulesetEditor ruleset={data.ruleset} updateRuleset={updateRuleset} />
       </div>
 
-      {/* Step 2: Annotate Sentence */}
       <div className='mt-16'>
-        <div className='flex items-start gap-4 mb-4'>
-          <div className='flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-xl shrink-0'>
-            2
-          </div>
-          <div className='flex flex-col'>
-            <h2 className='text-3xl font-semibold'>Annotate Sentence</h2>
-            <p className='text-default-600 text-sm mt-1'>
-              Enter your sentence and tag each word with its possible parts of speech. Click on POS
-              tags to toggle them for each word.
-            </p>
-          </div>
-        </div>
+        <StepHeader step={2} title='Annotate Sentence'>
+          Enter your sentence and tag each word with its possible parts of speech. Click on POS tags
+          to toggle them for each word.
+        </StepHeader>
         <SentenceEditor
           sentence={data.sentence}
           ruleset={data.ruleset}
@@ -172,30 +171,31 @@ const Page = ({ loaderData, params }: Route.ComponentProps) => {
         />
       </div>
 
-      {/* Step 3: View Trees */}
       <div className='mt-16 mb-16'>
-        <div className='flex items-start gap-4 mb-4'>
-          <div className='flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white font-bold text-xl shrink-0'>
-            3
-          </div>
-          <div className='flex flex-col'>
-            <h2 className='text-3xl font-semibold'>View Syntax Trees</h2>
-            <p className='text-default-600 text-sm mt-1'>
-              Your syntax trees will appear here automatically. Use the navigation buttons to view
-              multiple trees, zoom in/out, and download images.
-            </p>
-          </div>
-        </div>
+        <StepHeader step={3} title='View Syntax Trees'>
+          Your syntax trees will appear here automatically. Use the navigation buttons to view
+          multiple trees, zoom in/out, and download images.
+        </StepHeader>
         <TreeViewer ruleset={data.ruleset} sentence={data.sentence} />
       </div>
 
-      <a href='/support' target='_blank'>
-        <Button color='primary' variant='shadow' className='fixed bottom-5 right-5 font-semibold'>
-          Need Help?
-        </Button>
-      </a>
+      <Button
+        as={Link}
+        to='/support'
+        target='_blank'
+        color='primary'
+        variant='shadow'
+        className='fixed bottom-5 right-5 font-semibold'
+      >
+        Need Help?
+      </Button>
     </>
   )
 }
+
+// useWorkspace only reads loaderData on mount, and React Router reuses this component when
+// only :workspace changes, so remount per workspace to avoid editing (and saving over) the
+// next workspace with the previous one's state.
+const Page = (props: Route.ComponentProps) => <Builder key={props.loaderData.id} {...props} />
 
 export default Page

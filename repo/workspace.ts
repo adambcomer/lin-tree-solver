@@ -18,16 +18,9 @@ import { Database } from 'better-sqlite3'
 import { Sentence, RuleSet } from './proto/bundle.js'
 import { DP_HYPOTHESIS_SENTENCE, DEFAULT_SENTENCE } from './data/sentence.js'
 import { DEFAULT_RULESET, DP_HYPOTHESIS_RULESET, XBAR_RULESET } from './data/ruleset.js'
+import { RuleSetType } from './ruleset-type.js'
 
-export enum RuleSetType {
-  Basic = 'basic',
-  XBar = 'xbar',
-  DPHypothesis = 'dphypothesis'
-}
-
-export const isRuleSetType = (value: unknown): value is RuleSetType =>
-  Object.values(RuleSetType).includes(value as RuleSetType)
-
+export { RuleSetType, isRuleSetType } from './ruleset-type.js'
 export { Sentence, RuleSet } from './proto/bundle.js'
 
 export const isSentence = (value: unknown): value is Sentence => !!value && !Sentence.verify(value)
@@ -42,29 +35,28 @@ interface WorkspaceRow {
   updated_at: string
 }
 
-export const createWorkspace = (db: Database, id: string, type: RuleSetType) => {
-  const timestamp = new Date()
+const PRESETS: Record<
+  RuleSetType,
+  { sentence: Sentence.$Properties; ruleset: RuleSet.$Properties }
+> = {
+  [RuleSetType.Basic]: { sentence: DEFAULT_SENTENCE, ruleset: DEFAULT_RULESET },
+  [RuleSetType.XBar]: { sentence: DEFAULT_SENTENCE, ruleset: XBAR_RULESET },
+  [RuleSetType.DPHypothesis]: { sentence: DP_HYPOTHESIS_SENTENCE, ruleset: DP_HYPOTHESIS_RULESET }
+}
 
-  let sentence
-  let ruleSet
-  switch (type) {
-    case RuleSetType.Basic:
-      sentence = Sentence.encode(DEFAULT_SENTENCE).finish()
-      ruleSet = RuleSet.encode(DEFAULT_RULESET).finish()
-      break
-    case RuleSetType.XBar:
-      sentence = Sentence.encode(DEFAULT_SENTENCE).finish()
-      ruleSet = RuleSet.encode(XBAR_RULESET).finish()
-      break
-    case RuleSetType.DPHypothesis:
-      sentence = Sentence.encode(DP_HYPOTHESIS_SENTENCE).finish()
-      ruleSet = RuleSet.encode(DP_HYPOTHESIS_RULESET).finish()
-      break
-  }
+export const createWorkspace = (db: Database, id: string, type: RuleSetType) => {
+  const timestamp = new Date().toISOString()
+  const preset = PRESETS[type]
 
   db.prepare(
     'INSERT INTO workspaces (id, sentence, ruleset, created_at, updated_at) VALUES (?, ?, ?, ?, ?);'
-  ).run(id, sentence, ruleSet, timestamp.toISOString(), timestamp.toISOString())
+  ).run(
+    id,
+    Sentence.encode(preset.sentence).finish(),
+    RuleSet.encode(preset.ruleset).finish(),
+    timestamp,
+    timestamp
+  )
 }
 
 export const getWorkspace = (db: Database, id: string) => {

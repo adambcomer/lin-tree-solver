@@ -34,12 +34,11 @@ export const meta: Route.MetaFunction = () => [
   },
   { property: 'og:type', content: 'website' },
   { property: 'og:url', content: 'https://lin-tree-solver.adambcomer.com/support' },
-  { property: 'og:image', content: treeJPEG }
+  { property: 'og:image', content: `https://lin-tree-solver.adambcomer.com${treeJPEG}` }
 ]
 
 const Page = () => (
   <>
-    {/* Hero Section */}
     <div className='text-center py-12'>
       <h1 className='text-5xl font-bold mb-4'>Support &amp; Guides</h1>
       <p className='text-xl text-default-600 max-w-3xl mx-auto'>
@@ -48,7 +47,6 @@ const Page = () => (
       </p>
     </div>
 
-    {/* Guide Cards */}
     <div className='mb-16'>
       <h2 className='text-3xl font-semibold mb-6 text-center'>Getting Started Guides</h2>
       <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
@@ -83,7 +81,6 @@ const Page = () => (
       </div>
     </div>
 
-    {/* Need More Help Section */}
     <div className='py-12 border-t border-default-200'>
       <div className='text-center'>
         <h2 className='text-2xl font-semibold mb-4'>Still Need Help?</h2>

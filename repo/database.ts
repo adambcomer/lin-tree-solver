@@ -17,7 +17,12 @@
 import fs from 'node:fs'
 import Database from 'better-sqlite3'
 
-export const db = new Database(process.env.DATABASE_PATH ?? '')
+const databasePath = process.env.DATABASE_PATH
+if (!databasePath) {
+  throw new Error('DATABASE_PATH must be set to the SQLite database file path.')
+}
+
+export const db = new Database(databasePath)
 
 export const initDB = () => {
   const initDBData = fs.readFileSync('./repo/db.sql', 'utf8')

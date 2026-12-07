@@ -52,12 +52,11 @@ export const meta: Route.MetaFunction = () => [
   },
   { property: 'og:type', content: 'website' },
   { property: 'og:url', content: 'https://lin-tree-solver.adambcomer.com/support/new-tree-root' },
-  { property: 'og:image', content: treeJPEG }
+  { property: 'og:image', content: `https://lin-tree-solver.adambcomer.com${treeJPEG}` }
 ]
 
 const Page = () => (
   <>
-    {/* Hero Section */}
     <div className='text-center py-12'>
       <h1 className='text-5xl font-bold mb-4'>Changing the Root of a Tree</h1>
       <p className='text-xl text-default-600 max-w-3xl mx-auto'>
@@ -66,7 +65,6 @@ const Page = () => (
       </p>
     </div>
 
-    {/* Introduction */}
     <div className='mb-12'>
       <Card>
         <CardBody>
@@ -84,11 +82,9 @@ const Page = () => (
       </Card>
     </div>
 
-    {/* Step-by-step Guide */}
     <div className='space-y-8 mb-16'>
       <h2 className='text-3xl font-semibold mb-6 text-center'>Step-by-Step Guide</h2>
 
-      {/* Step 1 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -113,7 +109,6 @@ const Page = () => (
         </CardBody>
       </Card>
 
-      {/* Step 2 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -144,7 +139,6 @@ const Page = () => (
         </CardBody>
       </Card>
 
-      {/* Step 3 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -171,7 +165,6 @@ const Page = () => (
         </CardBody>
       </Card>
 
-      {/* Step 4 */}
       <Card>
         <CardHeader className='flex-col items-start'>
           <Chip color='primary' variant='flat' className='mb-2'>
@@ -198,7 +191,6 @@ const Page = () => (
       </Card>
     </div>
 
-    {/* Back to Support */}
     <div className='py-12 border-t border-default-200'>
       <div className='text-center'>
         <h2 className='text-2xl font-semibold mb-4'>Need More Help?</h2>

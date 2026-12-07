@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "dev": "NODE_ENV=development node --conditions development server.js",
+    "dev": "NODE_ENV=development DATABASE_PATH='./database.sqlite' node --conditions development server.js",
     "build": "react-router typegen && tsc --noEmit && react-router build",
     "preview": "pnpm build && NODE_ENV=production DATABASE_PATH='./database.sqlite' node server.js",
     "proto": "pbjs -t static-module -w es6 --es6 -o repo/proto/bundle.js repo/proto/sentence.proto repo/proto/ruleset.proto && pbts -o repo/proto/bundle.d.ts repo/proto/bundle.js",
