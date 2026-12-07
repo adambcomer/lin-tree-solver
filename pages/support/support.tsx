@@ -23,8 +23,13 @@ import type { Route } from './+types/support'
 
 export const meta: Route.MetaFunction = () => [
   { title: 'Support | Linguistics Tree Solver' },
+  { property: 'og:title', content: 'Support | Linguistics Tree Solver' },
   {
     name: 'description',
+    content: 'Helpful documentation and guides to get the most out of Linguistics Tree Solver.'
+  },
+  {
+    property: 'og:description',
     content: 'Helpful documentation and guides to get the most out of Linguistics Tree Solver.'
   },
   {

@@ -34,6 +34,7 @@ interface CreatWorkspaceResponse {
 
 export const meta: Route.MetaFunction = () => [
   { title: 'Linguistics Tree Solver' },
+  { property: 'og:title', content: 'Linguistics Tree Solver' },
   {
     name: 'description',
     content: 'Automatically build trees based on linguistic syntax rules.'

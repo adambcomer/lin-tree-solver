@@ -24,8 +24,14 @@ import type { Route } from './+types/sharing-trees'
 
 export const meta: Route.MetaFunction = () => [
   { title: 'Sharing Trees | Linguistics Tree Solver' },
+  { property: 'og:title', content: 'Sharing Trees | Linguistics Tree Solver' },
   {
     name: 'description',
+    content:
+      'Learn how to share your syntax trees with classmates, students, or colleagues using workspace URLs.'
+  },
+  {
+    property: 'og:description',
     content:
       'Learn how to share your syntax trees with classmates, students, or colleagues using workspace URLs.'
   },

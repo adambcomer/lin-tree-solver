@@ -40,8 +40,14 @@ import type { Route } from './+types/new-tree-root'
 
 export const meta: Route.MetaFunction = () => [
   { title: 'Changing the Root of a Tree | Linguistics Tree Solver' },
+  { property: 'og:title', content: 'Changing the Root of a Tree | Linguistics Tree Solver' },
   {
     name: 'description',
+    content:
+      'Learn how to modify your rule set to build syntax trees for individual clauses like noun phrases or verb phrases.'
+  },
+  {
+    property: 'og:description',
     content:
       'Learn how to modify your rule set to build syntax trees for individual clauses like noun phrases or verb phrases.'
   },

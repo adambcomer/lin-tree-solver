@@ -70,11 +70,16 @@ export const loader = ({ params }: Route.LoaderArgs): Response => {
 const sentenceTitle = (text: string) => `"${text}" Syntax Tree | Linguistics Tree Solver`
 
 export const meta: Route.MetaFunction = ({ loaderData, params }) => {
-  const sentenceText = loaderData?.sentence.words.map((w) => w.text).join(' ') ?? ''
+  if (!loaderData) {
+    return []
+  }
+
+  const sentenceText = loaderData.sentence.words.map((w) => w.text).join(' ')
   const url = `https://lin-tree-solver.adambcomer.com/${params.workspace}/builder`
 
   return [
     { title: sentenceTitle(sentenceText) },
+    { property: 'og:title', content: sentenceTitle(sentenceText) },
     { name: 'description', content: `Syntax tree for the sentence "${sentenceText}".` },
     { property: 'og:description', content: `Syntax tree for the sentence "${sentenceText}".` },
     { tagName: 'link', rel: 'canonical', href: url },

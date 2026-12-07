@@ -36,6 +36,20 @@ export const links: Route.LinksFunction = () => [
   }
 ]
 
+// Errors are caught by this route's ErrorBoundary, and React Router only renders meta for
+// routes up to the boundary, so error pages get their meta here rather than from the child.
+export const meta: Route.MetaFunction = ({ error }) => {
+  if (!error) {
+    return []
+  }
+
+  const notFound = isRouteErrorResponse(error) && error.status === 404
+  return [
+    { title: `${notFound ? 'Page Not Found' : 'Error'} | Linguistics Tree Solver` },
+    { name: 'robots', content: 'noindex' }
+  ]
+}
+
 export const Layout = ({ children }: { children: React.ReactNode }) => (
   <html lang='en'>
     <head>

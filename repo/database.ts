@@ -22,7 +22,13 @@ if (!databasePath) {
   throw new Error('DATABASE_PATH must be set to the SQLite database file path.')
 }
 
-export const db = new Database(databasePath)
+declare global {
+  var sqliteDB: Database.Database | undefined
+}
+
+// Vite's dev server re-evaluates this module after server-side edits, so reuse the open
+// handle instead of leaking a new connection on every reload.
+export const db = (globalThis.sqliteDB ??= new Database(databasePath))
 
 export const initDB = () => {
   const initDBData = fs.readFileSync('./repo/db.sql', 'utf8')
