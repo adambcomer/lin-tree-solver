@@ -35,7 +35,7 @@
     "express": "5.2.1",
     "fontfaceobserver": "2.3.0",
     "framer-motion": "13.0.0",
-    "isbot": "^5.2.2",
+    "isbot": "5.2.2",
     "nearley": "2.20.1",
     "protobufjs": "8.7.2",
     "react": "19.2.8",
@@ -60,5 +60,5 @@
     "protobufjs-cli": "2.6.2",
     "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@9.3.0+sha512.ee7b93e0c2bd11409c6424f92b866f31d3ea1bef5fbe47d3c7500cdc3c9668833d2e55681ad66df5b640c61fa9dc25d546efa54d76d7f8bf54b13614ac293631"
+  "packageManager": "pnpm@12.26.0+sha512.5b4e5e08e703dcbc8bfe091e747d1cf70b3449d96da39137b050cb4904f3eaa4ce3cf9e45fb09a3290a64f03d8e8b370f95b90ef9a937fd00fb39f83348345a9"
 }
