@@ -413,7 +413,7 @@ const Page = () => {
                 Yes! The code is available on{' '}
                 <a
                   href='https://github.com/adambcomer/lin-tree-solver'
-                  className='text-primary hover:underline'
+                  className='text-primary underline'
                 >
                   GitHub
                 </a>
