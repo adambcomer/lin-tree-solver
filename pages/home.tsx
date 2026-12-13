@@ -25,8 +25,21 @@ import type { Route } from './+types/home'
 import { RuleSetType } from '../repo/ruleset-type'
 
 import treeJPEG from '/images/tree.jpeg'
+import treeJPEG800 from '/images/tree-800.jpeg'
+import treeJPEG1600 from '/images/tree-1600.jpeg'
+import treeJPEG2400 from '/images/tree-2400.jpeg'
 import treeAVIF from '/images/tree.avif'
+import treeAVIF800 from '/images/tree-800.avif'
+import treeAVIF1600 from '/images/tree-1600.avif'
+import treeAVIF2400 from '/images/tree-2400.avif'
 import treeJXL from '/images/tree.jxl'
+import treeJXL800 from '/images/tree-800.jxl'
+import treeJXL1600 from '/images/tree-1600.jxl'
+import treeJXL2400 from '/images/tree-2400.jxl'
+
+// The image spans the page container: the viewport minus p-4 padding, capped at max-w-screen-2xl
+// minus 2xl:p-8 padding.
+const TREE_IMAGE_SIZES = '(min-width: 1536px) 1472px, calc(100vw - 2rem)'
 
 interface CreatWorkspaceResponse {
   id: string
@@ -186,14 +199,26 @@ const Page = () => {
         <Card>
           <CardBody className='p-0'>
             <picture>
-              <source srcSet={treeJXL} type='image/jxl' />
-              <source srcSet={treeAVIF} type='image/avif' />
+              <source
+                srcSet={`${treeJXL800} 800w, ${treeJXL1600} 1600w, ${treeJXL2400} 2400w, ${treeJXL} 4800w`}
+                sizes={TREE_IMAGE_SIZES}
+                type='image/jxl'
+              />
+              <source
+                srcSet={`${treeAVIF800} 800w, ${treeAVIF1600} 1600w, ${treeAVIF2400} 2400w, ${treeAVIF} 4800w`}
+                sizes={TREE_IMAGE_SIZES}
+                type='image/avif'
+              />
               <img
-                src={treeJPEG}
+                src={treeJPEG1600}
+                srcSet={`${treeJPEG800} 800w, ${treeJPEG1600} 1600w, ${treeJPEG2400} 2400w, ${treeJPEG} 4800w`}
+                sizes={TREE_IMAGE_SIZES}
                 className='w-full rounded-lg'
                 alt='Syntax tree for the sentence "The small dog quickly ran home to his owner"'
                 height={2828}
-                width={4000}
+                width={4800}
+                loading='lazy'
+                decoding='async'
               />
             </picture>
           </CardBody>
