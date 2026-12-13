@@ -21,21 +21,12 @@ import { ToastProvider } from '@heroui/toast'
 import type { Route } from './+types/root'
 import { ErrorPage } from './ErrorPage'
 import favicon from './favicon.ico'
+import '@fontsource-variable/noto-sans'
+import '@fontsource-variable/noto-sans/wght-italic.css'
+import '@fontsource-variable/noto-sans-mono'
 import './style.css'
 
-export const links: Route.LinksFunction = () => [
-  { rel: 'icon', href: favicon },
-  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-  { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-  {
-    rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap'
-  },
-  {
-    rel: 'stylesheet',
-    href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&display=swap'
-  }
-]
+export const links: Route.LinksFunction = () => [{ rel: 'icon', href: favicon }]
 
 // Errors are caught by this route's ErrorBoundary, and React Router only renders meta for
 // routes up to the boundary, so error pages get their meta here rather than from the child.

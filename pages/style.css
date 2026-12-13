@@ -21,6 +21,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: Noto Sans, sans-serif;
-  --font-mono: Noto Sans Mono, monospace;
+  --font-sans: 'Noto Sans Variable', sans-serif;
+  --font-mono: 'Noto Sans Mono Variable', monospace;
 }

@@ -66,8 +66,8 @@ const TreeCanvas = (props: TreeCanvasProps, ref: ForwardedRef<HTMLCanvasElement>
 
   useEffect(() => {
     void Promise.all([
-      document.fonts.load("1em 'Noto Sans Mono'"),
-      document.fonts.load("500 1em 'Noto Sans Mono'")
+      document.fonts.load("1em 'Noto Sans Mono Variable'"),
+      document.fonts.load("500 1em 'Noto Sans Mono Variable'")
     ]).then(() => {
       if (canvas.current == null) return
       setCanvasSize({
@@ -92,7 +92,7 @@ const TreeCanvas = (props: TreeCanvasProps, ref: ForwardedRef<HTMLCanvasElement>
         if (isWordNode(node)) {
           ctx.fillStyle = '#000'
           ctx.textAlign = 'center'
-          ctx.font = '64px Noto Sans Mono'
+          ctx.font = '64px "Noto Sans Mono Variable"'
           ctx.fillText(node.pos, Math.floor(width / 2 + start), 200 + level * 400)
 
           ctx.fillStyle = colorMap.get(node.pos) ?? ''
@@ -104,14 +104,14 @@ const TreeCanvas = (props: TreeCanvasProps, ref: ForwardedRef<HTMLCanvasElement>
           )
 
           ctx.fillStyle = '#000'
-          ctx.font = '500 72px Noto Sans Mono'
+          ctx.font = '500 72px "Noto Sans Mono Variable"'
           ctx.fillText(node.word, Math.floor(width / 2 + start), 325 + level * 400)
           return
         }
 
         ctx.fillStyle = '#000'
         ctx.textAlign = 'center'
-        ctx.font = '64px Noto Sans Mono'
+        ctx.font = '64px "Noto Sans Mono Variable"'
         ctx.fillText(node.node, Math.floor(width / 2 + start), 200 + level * 400)
 
         const widthChunk = width * (1 / node.terminals)
@@ -218,7 +218,7 @@ const TreeCanvas = (props: TreeCanvasProps, ref: ForwardedRef<HTMLCanvasElement>
     <canvas
       className='w-full h-full rounded-medium'
       style={{
-        fontFamily: "'Noto Sans Mono', monospace",
+        fontFamily: "'Noto Sans Mono Variable', monospace",
         background: '#f5f5f5',
         cursor: 'all-scroll'
       }}
