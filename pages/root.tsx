@@ -60,7 +60,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => (
     <body>
       <HeroUIProvider>
         <ToastProvider />
-        <div className='max-w-screen-2xl mx-auto p-4 2xl:p-8'>{children}</div>
+        <main className='max-w-screen-2xl mx-auto p-4 2xl:p-8'>{children}</main>
       </HeroUIProvider>
       <ScrollRestoration />
       <Scripts />
