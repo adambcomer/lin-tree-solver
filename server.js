@@ -43,8 +43,11 @@ if (DEVELOPMENT) {
     }
   })
 } else {
-  // Asset filenames are content-hashed, so they can be cached aggressively.
-  app.use('/assets', express.static('dist/client/assets', { maxAge: '14400s', immutable: true }))
+  // Every file Vite emits into assets/ has a content hash in its name, so a changed file gets a new
+  // URL and the old one can be cached for a year.
+  app.use('/assets', express.static('dist/client/assets', { maxAge: '1y', immutable: true }))
+  // Unhashed files copied from public/ (robots.txt, sitemap.xml) keep their URL between builds, so
+  // they get a short cache.
   app.use(express.static('dist/client', { maxAge: '1h' }))
   app.use(await import(BUILD_PATH).then((mod) => mod.app))
 }
