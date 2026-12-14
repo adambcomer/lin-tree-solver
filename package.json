@@ -28,7 +28,7 @@
     "@heroui/theme": "2.4.26",
     "@heroui/toast": "2.0.22",
     "@heroui/tooltip": "2.2.29",
-    "@react-router/express": "8.5.3",
+    "@react-router/express": "8.5.4",
     "@react-router/node": "8.5.3",
     "@tailwindcss/vite": "4.3.5",
     "better-sqlite3": "13.2.0",
